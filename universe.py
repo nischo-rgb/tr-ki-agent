@@ -1,43 +1,69 @@
-STOCKS = [
-    {"ticker": "SAP.DE", "name": "SAP SE", "isin": "DE0007164600"},
-    {"ticker": "SIE.DE", "name": "Siemens AG", "isin": "DE0007236101"},
-    {"ticker": "ALV.DE", "name": "Allianz SE", "isin": "DE0008404005"},
-    {"ticker": "DTE.DE", "name": "Deutsche Telekom", "isin": "DE0005557508"},
-    {"ticker": "AIR.DE", "name": "Airbus SE", "isin": "NL0000235190"},
-    {"ticker": "MUV2.DE", "name": "Münchener Rück", "isin": "DE0008430026"},
-    {"ticker": "IFX.DE", "name": "Infineon", "isin": "DE0006231004"},
-    {"ticker": "MBG.DE", "name": "Mercedes-Benz", "isin": "DE0007100000"},
-    {"ticker": "DHL.DE", "name": "DHL Group", "isin": "DE0005552004"},
-    {"ticker": "RHM.DE", "name": "Rheinmetall AG", "isin": "DE0007030009"},
-    {"ticker": "ADS.DE", "name": "Adidas AG", "isin": "DE000A1EWWW0"},
-    {"ticker": "DB1.DE", "name": "Deutsche Börse", "isin": "DE0005810055"},
-    {"ticker": "BAS.DE", "name": "BASF SE", "isin": "DE000BASF111"},
-    {"ticker": "BAYN.DE", "name": "Bayer AG", "isin": "DE000BAY0017"},
-    {"ticker": "BMW.DE", "name": "BMW AG", "isin": "DE0005190003"},
-    {"ticker": "VOW3.DE", "name": "Volkswagen Vz.", "isin": "DE0007664039"},
-    {"ticker": "EON.DE", "name": "E.ON SE", "isin": "DE000ENAG999"},
-    {"ticker": "RWE.DE", "name": "RWE AG", "isin": "DE0007037129"},
-    {"ticker": "HEN3.DE", "name": "Henkel Vz.", "isin": "DE0006048432"},
-    {"ticker": "MTX.DE", "name": "MTU Aero Engines", "isin": "DE000A0D9PT0"},
-    {"ticker": "AAPL", "name": "Apple Inc.", "isin": "US0378331005"},
-    {"ticker": "MSFT", "name": "Microsoft Corp.", "isin": "US5949181045"},
-    {"ticker": "NVDA", "name": "NVIDIA Corp.", "isin": "US67066G1040"},
-    {"ticker": "AMZN", "name": "Amazon.com Inc.", "isin": "US0231351067"},
-    {"ticker": "GOOGL", "name": "Alphabet Inc.", "isin": "US02079K3059"},
-    {"ticker": "META", "name": "Meta Platforms", "isin": "US30303M1027"},
-    {"ticker": "TSLA", "name": "Tesla Inc.", "isin": "US88160R1014"},
-    {"ticker": "BRK-B", "name": "Berkshire Hathaway", "isin": "US0846707026"},
-    {"ticker": "LLY", "name": "Eli Lilly", "isin": "US5324571083"},
-    {"ticker": "AVGO", "name": "Broadcom Inc.", "isin": "US11135F1012"},
-    {"ticker": "V", "name": "Visa Inc.", "isin": "US92826C8394"},
-    {"ticker": "MA", "name": "Mastercard Inc.", "isin": "US57636Q1040"},
-    {"ticker": "JPM", "name": "JPMorgan Chase", "isin": "US46625H1005"},
-    {"ticker": "WMT", "name": "Walmart Inc.", "isin": "US9311421039"},
-    {"ticker": "COST", "name": "Costco Wholesale", "isin": "US22160K1051"},
-    {"ticker": "NFLX", "name": "Netflix Inc.", "isin": "US64110L1061"},
-    {"ticker": "AMD", "name": "AMD Inc.", "isin": "US0079031078"},
-    {"ticker": "CRM", "name": "Salesforce Inc.", "isin": "US79466L3024"},
-    {"ticker": "LIN", "name": "Linde plc", "isin": "IE000S9YS762"},
-    {"ticker": "MCD", "name": "McDonald's Corp.", "isin": "US5801351017"}
-]
+import pandas as pd
+import yfinance as yf
+import urllib.request
 
+def get_trade_republic_universe():
+    """Lädt dynamisch ca. 700 liquide US- und deutsche Top-Aktien (alle bei TR handelbar)."""
+    tickers = set()
+    headers = {"User-Agent": "Mozilla/5.0"}
+
+    # 1. S&P 500 (500 größte US-Aktien)
+    try:
+        req = urllib.request.Request("https://wikipedia.org", headers=headers)
+        tables = pd.read_html(urllib.request.urlopen(req).read())
+        for t in tables[0]["Symbol"].tolist():
+            tickers.add(str(t).replace(".", "-"))
+    except Exception:
+        pass
+
+    # 2. NASDAQ 100 (100 wachstumsstarke US-Tech- & Wachstumswerte)
+    try:
+        req = urllib.request.Request("https://wikipedia.org", headers=headers)
+        tables = pd.read_html(urllib.request.urlopen(req).read())
+        for tbl in tables:
+            if "Ticker" in tbl.columns:
+                for t in tbl["Ticker"].tolist():
+                    tickers.add(str(t).replace(".", "-"))
+            elif "Symbol" in tbl.columns:
+                for t in tbl["Symbol"].tolist():
+                    tickers.add(str(t).replace(".", "-"))
+    except Exception:
+        pass
+
+    # 3. DAX 40 & MDAX (90 größte deutsche Aktien)
+    for wiki_url in [
+        "https://wikipedia.org",
+        "https://wikipedia.org"
+    ]:
+        try:
+            req = urllib.request.Request(wiki_url, headers=headers)
+            tables = pd.read_html(urllib.request.urlopen(req).read())
+            for tbl in tables:
+                if "Ticker" in tbl.columns:
+                    for t in tbl["Ticker"].tolist():
+                        t_clean = str(t).strip()
+                        if not t_clean.endswith(".DE"):
+                            t_clean += ".DE"
+                        tickers.add(t_clean)
+        except Exception:
+            pass
+
+    # Fallback, falls Wikipedia kurz nicht erreichbar ist
+    if len(tickers) < 50:
+        tickers.update([
+            "SAP.DE", "SIE.DE", "ALV.DE", "DTE.DE", "AIR.DE", "MUV2.DE", "IFX.DE",
+            "MBG.DE", "DHL.DE", "RHM.DE", "ADS.DE", "DB1.DE", "AAPL", "MSFT",
+            "NVDA", "AMZN", "GOOGL", "META", "TSLA", "BRK-B", "LLY", "AVGO", "V", "MA"
+        ])
+
+    return sorted(list(tickers))
+
+def get_stock_details(ticker):
+    """Holt Namen und ISIN für die Top-Kandidaten zum Kopieren in Trade Republic."""
+    try:
+        info = yf.Ticker(ticker).info
+        name = info.get("shortName") or info.get("longName") or ticker
+        isin = info.get("isin") or ticker
+        return name, isin
+    except Exception:
+        return ticker, ticker
