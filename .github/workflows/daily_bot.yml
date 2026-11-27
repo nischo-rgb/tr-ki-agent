@@ -1,1 +1,24 @@
+name: Daily Trading Bot
+on:
+  schedule:
+    - cron: '15 21 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python bot_engine.py
+      - run: |
+          git config user.name "Trading-Bot"
+          git config user.email "bot@://github.com"
+          git add bot_state.json
+          git commit -m "Update daily signals" || exit 0
+          git push
 
