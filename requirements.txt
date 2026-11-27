@@ -4,4 +4,4 @@ pandas
 numpy
 ta
 google-genai
-
+lxml
