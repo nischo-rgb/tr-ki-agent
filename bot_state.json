@@ -1,0 +1,14 @@
+{
+  "last_updated": "27.11.2026 22:04 Uhr",
+  "market_safe": false,
+  "scanned_count": 24,
+  "agent_config": {
+    "min_score": 78,
+    "atr_stop_multiplier": 2.0,
+    "max_volatility_pct": 4.2,
+    "learning_note": "Sammle Daten (0/3 abgeschlossene Trades für erste Optimierung)."
+  },
+  "recommendations": [],
+  "portfolio": [],
+  "trade_history": []
+}
