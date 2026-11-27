@@ -7,7 +7,7 @@ import numpy as np
 from ta.trend import SMAIndicator
 from ta.momentum import RSIIndicator, ROCIndicator
 from ta.volatility import AverageTrueRange
-from universe import STOCKS
+from universe import get_trade_republic_universe, get_stock_details
 
 DATA_FILE = "bot_state.json"
 
@@ -18,11 +18,12 @@ def load_state():
     return {
         "last_updated": "Noch nie",
         "market_safe": True,
+        "scanned_count": 0,
         "agent_config": {
-            "min_score": 75,
+            "min_score": 78,
             "atr_stop_multiplier": 2.0,
-            "max_volatility_pct": 4.5,
-            "learning_note": "Initiale konservative Startparameter aktiv."
+            "max_volatility_pct": 4.2,
+            "learning_note": "Initiale konservative Startparameter für großes Universum aktiv."
         },
         "recommendations": [],
         "portfolio": [],
@@ -46,11 +47,11 @@ def self_optimize_agent(state):
     win_rate = wins / len(recent)
 
     if win_rate < 0.55:
-        config["min_score"] = min(90, config["min_score"] + 5)
+        config["min_score"] = min(92, config["min_score"] + 4)
         config["max_volatility_pct"] = max(2.5, round(config["max_volatility_pct"] - 0.3, 1))
         config["learning_note"] = f"Trefferquote bei {int(win_rate*100)}%. Agent hat Filter verschärft (Min-Score: {config['min_score']})."
-    elif win_rate > 0.75 and config["min_score"] > 72:
-        config["min_score"] = max(70, config["min_score"] - 2)
+    elif win_rate > 0.75 and config["min_score"] > 75:
+        config["min_score"] = max(72, config["min_score"] - 2)
         config["learning_note"] = f"Starke Trefferquote ({int(win_rate*100)}%). Parameter optimal kalibriert."
     else:
         config["learning_note"] = f"Trefferquote stabil bei {int(win_rate*100)}%. Keine Anpassung nötig."
@@ -83,9 +84,68 @@ def generate_ai_reasoning(stock_data):
             pass
 
     return (
-        f"Stabiler Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI ({stock_data['rsi']}). "
-        f"Starkes 3-Monats-Momentum (+{stock_data['mom_3m']}%) bei kontrollierter Schwankungsbreite."
+        f"Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI ({stock_data['rsi']}). "
+        f"Überdurchschnittliches 3M-Momentum (+{stock_data['mom_3m']}%) bei kontrollierter Volatilität."
     )
+
+def analyze_single_df(ticker, df, config):
+    try:
+        df = df.dropna(subset=["Close", "High", "Low", "Volume"])
+        if len(df) < 200:
+            return None
+
+        close = df["Close"].squeeze()
+        high = df["High"].squeeze()
+        low = df["Low"].squeeze()
+        vol = df["Volume"].squeeze()
+
+        curr_price = float(close.iloc[-1])
+        if curr_price < 5.0:  # Keine Pennystocks (hohes Verlustrisiko / Spread)
+            return None
+
+        sma50 = float(SMAIndicator(close, window=50).sma_indicator().iloc[-1])
+        sma200 = float(SMAIndicator(close, window=200).sma_indicator().iloc[-1])
+        if not (curr_price > sma50 > sma200):
+            return None
+
+        atr = float(AverageTrueRange(high, low, close, window=14).average_true_range().iloc[-1])
+        atr_pct = (atr / curr_price) * 100
+        if atr_pct > config["max_volatility_pct"]:
+            return None
+
+        rsi = float(RSIIndicator(close, window=14).rsi().iloc[-1])
+        if rsi > 72 or rsi < 48:
+            return None
+
+        roc3m = float(ROCIndicator(close, window=63).roc().iloc[-1])
+        vol_avg = float(vol.rolling(20).mean().iloc[-1])
+        if vol_avg < 100000:  # Mindestliquidität für geringe Spreads bei Trade Republic
+            return None
+        vol_ratio = float(vol.iloc[-1] / vol_avg)
+
+        trend_score = 30
+        mom_score = min(25, max(0, roc3m * 1.1))
+        rsi_score = 15 if 53 <= rsi <= 66 else 8
+        vol_score = min(15, vol_ratio * 10)
+        vola_score = max(0, 15 - (atr_pct * 2.5))
+
+        total_score = int(round(trend_score + mom_score + rsi_score + vol_score + vola_score))
+
+        if total_score >= config["min_score"]:
+            stop_loss = round(curr_price - (atr * config["atr_stop_multiplier"]), 2)
+            return {
+                "ticker": ticker,
+                "price": round(curr_price, 2),
+                "score": total_score,
+                "stop_loss": stop_loss,
+                "atr": round(atr, 2),
+                "rsi": round(rsi, 1),
+                "mom_3m": round(roc3m, 1),
+                "risk_pct": round(((curr_price - stop_loss) / curr_price) * 100, 1)
+            }
+    except Exception:
+        return None
+    return None
 
 def run_daily_scan():
     state = load_state()
@@ -93,6 +153,7 @@ def run_daily_scan():
     market_safe = check_market_regime()
     state["market_safe"] = market_safe
 
+    # 1. Bestehendes Portfolio & Trailing-Stops aktualisieren
     updated_portfolio = []
     for pos in state["portfolio"]:
         df = yf.download(pos["ticker"], period="5d", progress=False)
@@ -109,68 +170,40 @@ def run_daily_scan():
         updated_portfolio.append(pos)
     state["portfolio"] = updated_portfolio
 
+    # 2. Gesamtes Aktienuniversum im Batch-Modus scannen
     candidates = []
     held_tickers = {p["ticker"] for p in state["portfolio"]}
+    all_tickers = get_trade_republic_universe()
+    state["scanned_count"] = len(all_tickers)
 
     if market_safe:
-        for item in STOCKS:
-            ticker = item["ticker"]
-            if ticker in held_tickers:
+        batch_size = 60
+        for i in range(0, len(all_tickers), batch_size):
+            batch = [t for t in all_tickers[i:i + batch_size] if t not in held_tickers]
+            if not batch:
                 continue
             try:
-                df = yf.download(ticker, period="1y", progress=False)
-                if len(df) < 200:
-                    continue
-                close = df["Close"].squeeze()
-                high = df["High"].squeeze()
-                low = df["Low"].squeeze()
-                vol = df["Volume"].squeeze()
-
-                curr_price = float(close.iloc[-1])
-                sma50 = float(SMAIndicator(close, window=50).sma_indicator().iloc[-1])
-                sma200 = float(SMAIndicator(close, window=200).sma_indicator().iloc[-1])
-                rsi = float(RSIIndicator(close, window=14).rsi().iloc[-1])
-                roc3m = float(ROCIndicator(close, window=63).roc().iloc[-1])
-                atr = float(AverageTrueRange(high, low, close, window=14).average_true_range().iloc[-1])
-                atr_pct = (atr / curr_price) * 100
-                vol_ratio = float(vol.iloc[-1] / vol.rolling(20).mean().iloc[-1])
-
-                if not (curr_price > sma50 > sma200):
-                    continue
-                if atr_pct > config["max_volatility_pct"]:
-                    continue
-                if rsi > 72 or rsi < 45:
-                    continue
-
-                trend_score = 30
-                mom_score = min(25, max(0, roc3m * 1.2))
-                rsi_score = 15 if 52 <= rsi <= 66 else 8
-                vol_score = min(15, vol_ratio * 10)
-                vola_score = max(0, 15 - (atr_pct * 2.5))
-
-                total_score = int(round(trend_score + mom_score + rsi_score + vol_score + vola_score))
-
-                if total_score >= config["min_score"]:
-                    stop_loss = round(curr_price - (atr * config["atr_stop_multiplier"]), 2)
-                    cand = {
-                        "ticker": ticker,
-                        "name": item["name"],
-                        "isin": item["isin"],
-                        "price": round(curr_price, 2),
-                        "score": total_score,
-                        "stop_loss": stop_loss,
-                        "atr": round(atr, 2),
-                        "rsi": round(rsi, 1),
-                        "mom_3m": round(roc3m, 1),
-                        "risk_pct": round(((curr_price - stop_loss) / curr_price) * 100, 1)
-                    }
-                    candidates.append(cand)
+                data = yf.download(batch, period="1y", group_by="ticker", progress=False, threads=True)
+                for ticker in batch:
+                    if len(batch) == 1:
+                        df_t = data
+                    else:
+                        if ticker not in data.columns.get_level_values(0):
+                            continue
+                        df_t = data[ticker]
+                    res = analyze_single_df(ticker, df_t, config)
+                    if res:
+                        candidates.append(res)
             except Exception:
                 continue
 
     candidates.sort(key=lambda x: x["score"], reverse=True)
-    top_picks = candidates[:3]
+    top_picks = candidates[:5]
+
     for pick in top_picks:
+        name, isin = get_stock_details(pick["ticker"])
+        pick["name"] = name
+        pick["isin"] = isin
         pick["reason"] = generate_ai_reasoning(pick)
 
     state["recommendations"] = top_picks
@@ -179,4 +212,3 @@ def run_daily_scan():
 
 if __name__ == "__main__":
     run_daily_scan()
-
