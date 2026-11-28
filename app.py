@@ -1,6 +1,7 @@
 import streamlit as st
 import yfinance as yf
 from ta.volatility import AverageTrueRange
+from ta.momentum import RSIIndicator
 from datetime import datetime
 from bot_engine import load_state, save_state, run_daily_scan
 from universe import get_stock_details
@@ -20,40 +21,39 @@ st.title("🤖 Trade Republic KI-Agent")
 st.caption(f"Letzter Scan: {state['last_updated']} | Gescannte Aktien: {state.get('scanned_count', 0)}")
 
 if state["market_safe"]:
-    st.success("🟢 Markt-Ampel: GRÜN (Aufwärtstrend aktiv – Käufe freigegeben)")
+    st.success("🟢 Markt-Ampel: GRÜN (Trend- & Dip-Käufe aktiv)")
 else:
-    st.error("🔴 Markt-Ampel: ROT (Abwärtstrend – Kapitalschutz aktiv, keine Neukäufe)")
+    st.warning("🟡 Markt-Ampel: VORSICHT (Fokus ausschließlich auf günstige Dip-Käufe)")
 
-with st.expander("🧠 Selbstlern-Status & Risikoparameter"):
+with st.expander("🧠 Selbstlern-Status & Strategie-Regeln"):
     cfg = state["agent_config"]
     st.write(f"**Status:** {cfg['learning_note']}")
-    st.write(f"• Mindest-Score für Kauf: **{cfg['min_score']}/100**")
-    st.write(f"• Max. Volatilität (ATR): **{cfg['max_volatility_pct']}%**")
-    st.write(f"• Stop-Loss Faktor: **{cfg['atr_stop_multiplier']}x ATR**")
+    st.write("• **Verlust-Schutz:** Keine Verkaufssignale im Minus (Halten & Dip-Nachkauf).")
+    st.write(f"• **Mindest-Score für Neukauf:** {cfg['min_score']}/100")
     if st.button("🔄 Markt jetzt manuell scannen"):
-        with st.spinner("Scanne ca. 700 DAX-, MDAX- & US-Aktien..."):
+        with st.spinner("Scanne ca. 700 Aktien nach Trends & Dip-Chancen..."):
             run_daily_scan()
             st.rerun()
 
 tab1, tab2, tab3 = st.tabs(["🎯 Empfehlungen", "💼 Mein TR-Depot", "📜 Historie"])
 
 with tab1:
-    st.subheader("Top-Kaufkandidaten heute")
+    st.subheader("Kauf- & Dip-Empfehlungen")
     recs = state.get("recommendations", [])
     if not recs:
-        st.info("Heute keine Aktie mit ausreichend hohem Sicherheits-Score gefunden. Kapital bleibt geschützt.")
+        st.info("Aktuell keine extrem starke Kauf- oder Dip-Chance gefunden.")
     for i, r in enumerate(recs):
         with st.container(border=True):
             col1, col2 = st.columns(2)
             col1.markdown(f"### {r['name']}")
-            col2.metric("Score", f"{r['score']}/100")
+            col2.metric(r.get("setup_type", "Score"), f"{r['score']}/100")
             
             st.code(r["isin"], language=None)
             
             c1, c2, c3 = st.columns(3)
-            c1.metric("Kurs", f"{r['price']} €/$")
-            c2.metric("Stop-Loss", f"{r['stop_loss']}")
-            c3.metric("Max. Risiko", f"-{r['risk_pct']}%")
+            c1.metric("Kurs", f"{r['price']}")
+            c2.metric("RSI (14)", f"{r['rsi']}")
+            c3.metric("Erstes Ziel", f"{r.get('profit_target', round(r['price']*1.1, 2))}")
             
             st.write(f"💡 *{r['reason']}*")
             
@@ -65,9 +65,11 @@ with tab1:
                     "entry_price": r["price"],
                     "current_price": r["price"],
                     "highest_price": r["price"],
-                    "stop_loss": r["stop_loss"],
+                    "take_profit_stop": r.get("profit_target", round(r["price"]*1.1, 2)),
                     "atr": r["atr"],
+                    "rsi": r["rsi"],
                     "pnl_pct": 0.0,
+                    "dip_alert": False,
                     "sell_alert": False,
                     "bought_at": datetime.now().strftime("%d.%m.%Y")
                 })
@@ -76,26 +78,25 @@ with tab1:
                 st.rerun()
 
 with tab2:
-    st.subheader("Aktive Positionen & Trailing-Stops")
+    st.subheader("Mein Depot (Halten & Dip-Nachkäufe)")
     
-    # Formular zum Nachtragen bereits gekaufter Aktien
     with st.expander("➕ Bestehende TR-Aktie manuell hinzufügen"):
-        st.caption("Hinweis: Deutsche Aktien mit .DE eingeben (z. B. SAP.DE, RHM.DE, ALV.DE), US-Aktien normal (z. B. AAPL, NVDA, MSFT).")
-        manual_ticker = st.text_input("Börsen-Kürzel (Ticker)", placeholder="z. B. SAP.DE oder AAPL").strip().upper()
-        manual_entry = st.number_input("Dein Kaufkurs (in € bzw. $ je nach Heimatbörse)", min_value=0.01, value=100.0, step=0.5)
+        st.caption("Hinweis: Deutsche Aktien mit .DE oder .F eingeben (z. B. SAP.DE, C7A0.F), US-Aktien normal (z. B. AAPL, NVDA).")
+        manual_ticker = st.text_input("Börsen-Kürzel (Ticker)", placeholder="z. B. C7A0.F oder AAPL").strip().upper()
+        manual_entry = st.number_input("Dein Kaufkurs (in € bzw. $ je nach Börse)", min_value=0.01, value=38.0, step=0.5)
         
         if st.button("💾 Aktie ins Depot übernehmen"):
             if manual_ticker:
                 with st.spinner(f"Lade Live-Daten für {manual_ticker}..."):
-                    df = yf.download(manual_ticker, period="3mo", progress=False)
-                    if not df.empty and len(df) >= 15:
+                    df = yf.download(manual_ticker, period="6mo", progress=False)
+                    if not df.empty and len(df) >= 20:
                         close = df["Close"].squeeze()
                         high = df["High"].squeeze()
                         low = df["Low"].squeeze()
                         curr_price = float(close.iloc[-1])
                         atr = float(AverageTrueRange(high, low, close, window=14).average_true_range().iloc[-1])
+                        rsi = float(RSIIndicator(close, window=14).rsi().iloc[-1])
                         highest = max(curr_price, manual_entry)
-                        stop_loss = round(highest - (atr * state["agent_config"]["atr_stop_multiplier"]), 2)
                         pnl_pct = round(((curr_price - manual_entry) / manual_entry) * 100, 2)
                         name, isin = get_stock_details(manual_ticker)
                         
@@ -106,33 +107,46 @@ with tab2:
                             "entry_price": round(manual_entry, 2),
                             "current_price": round(curr_price, 2),
                             "highest_price": round(highest, 2),
-                            "stop_loss": stop_loss,
+                            "take_profit_stop": round(manual_entry * 1.10, 2),
                             "atr": round(atr, 2),
+                            "rsi": round(rsi, 1),
                             "pnl_pct": pnl_pct,
-                            "sell_alert": curr_price <= stop_loss,
+                            "dip_alert": (pnl_pct <= -5.0) and (rsi < 38),
+                            "sell_alert": False,
                             "bought_at": "Bestand"
                         })
                         save_state(state)
                         st.success(f"{name} wurde hinzugefügt!")
                         st.rerun()
                     else:
-                        st.error("Aktie nicht gefunden. Bitte Kürzel prüfen (bei deutschen Aktien '.DE' anhängen, z. B. SIE.DE).")
+                        st.error("Aktie nicht gefunden. Bitte Börsen-Kürzel prüfen.")
 
     portfolio = state.get("portfolio", [])
     if not portfolio:
         st.write("Aktuell keine offenen Positionen hinterlegt.")
-    for p in portfolio:
+    for idx, p in enumerate(portfolio):
         with st.container(border=True):
             if p.get("sell_alert"):
-                st.error(f"🚨 STOP-LOSS AUSGELÖST! Bitte {p['name']} in Trade Republic verkaufen!")
+                st.success(f"💰 GEWINN-SICHERUNG: {p['name']} liegt im Plus und hat den Trailing-Take-Profit erreicht!")
+            elif p.get("dip_alert"):
+                st.info(f"🛒 DIP-NACHKAUF-CHANCE: {p['name']} ist überverkauft (RSI: {p.get('rsi', '-')}). Guter Zeitpunkt, um den Einstiegskurs zu senken!")
             
             st.markdown(f"### {p['name']} ({p['ticker']})")
             c1, c2, c3 = st.columns(3)
-            c1.metric("Einstieg", f"{p['entry_price']}")
+            c1.metric("Ø Einstieg", f"{p['entry_price']}")
             c2.metric("Aktuell", f"{p['current_price']}", f"{p['pnl_pct']}%")
-            c3.metric("Trailing-Stop", f"{p['stop_loss']}")
+            c3.metric("Gewinn-Ziel", f"{p.get('take_profit_stop', '-')}")
             
-            if st.button("💸 Position verkauft (Abschließen)", key=f"sell_{p['ticker']}"):
+            # Möglichkeit, nach einem Dip-Kauf den neuen Durchschnittskurs einzutragen
+            with st.expander("🛒 Nachgekauft? Neuen Ø-Kurs anpassen"):
+                new_avg = st.number_input("Neuer Durchschnittskurs laut Trade Republic", min_value=0.01, value=float(p["entry_price"]), key=f"avg_{p['ticker']}")
+                if st.button("Neuen Ø-Kurs speichern", key=f"save_avg_{p['ticker']}"):
+                    state["portfolio"][idx]["entry_price"] = round(new_avg, 2)
+                    state["portfolio"][idx]["pnl_pct"] = round(((p["current_price"] - new_avg) / new_avg) * 100, 2)
+                    save_state(state)
+                    st.rerun()
+
+            if st.button("💰 Mit Gewinn verkauft (Abschließen)", key=f"sell_{p['ticker']}"):
                 state["trade_history"].append({
                     "name": p["name"],
                     "entry": p["entry_price"],
@@ -145,10 +159,9 @@ with tab2:
                 st.rerun()
 
 with tab3:
-    st.subheader("Lern-Historie des Agenten")
+    st.subheader("Abgeschlossene Gewinn-Trades")
     hist = state.get("trade_history", [])
     if not hist:
         st.write("Noch keine abgeschlossenen Trades vorhanden.")
     for h in reversed(hist):
-        color = "🟢" if h["pnl_pct"] > 0 else "🔴"
-        st.write(f"{color} **{h['name']}**: {h['pnl_pct']}% (geschlossen am {h['closed_at']})")
+        st.write(f"🟢 **{h['name']}**: +{h['pnl_pct']}% (geschlossen am {h['closed_at']})")
