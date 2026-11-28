@@ -1,6 +1,9 @@
 import streamlit as st
+import yfinance as yf
+from ta.volatility import AverageTrueRange
 from datetime import datetime
 from bot_engine import load_state, save_state, run_daily_scan
+from universe import get_stock_details
 
 st.set_page_config(page_title="TR KI-Agent", page_icon="📈", layout="centered")
 
@@ -14,7 +17,7 @@ st.markdown("""
 state = load_state()
 
 st.title("🤖 Trade Republic KI-Agent")
-st.caption(f"Letzter Scan: {state['last_updated']}")
+st.caption(f"Letzter Scan: {state['last_updated']} | Gescannte Aktien: {state.get('scanned_count', 0)}")
 
 if state["market_safe"]:
     st.success("🟢 Markt-Ampel: GRÜN (Aufwärtstrend aktiv – Käufe freigegeben)")
@@ -28,7 +31,7 @@ with st.expander("🧠 Selbstlern-Status & Risikoparameter"):
     st.write(f"• Max. Volatilität (ATR): **{cfg['max_volatility_pct']}%**")
     st.write(f"• Stop-Loss Faktor: **{cfg['atr_stop_multiplier']}x ATR**")
     if st.button("🔄 Markt jetzt manuell scannen"):
-        with st.spinner("Scanne DAX & US-Aktien..."):
+        with st.spinner("Scanne ca. 700 DAX-, MDAX- & US-Aktien..."):
             run_daily_scan()
             st.rerun()
 
@@ -74,6 +77,47 @@ with tab1:
 
 with tab2:
     st.subheader("Aktive Positionen & Trailing-Stops")
+    
+    # Formular zum Nachtragen bereits gekaufter Aktien
+    with st.expander("➕ Bestehende TR-Aktie manuell hinzufügen"):
+        st.caption("Hinweis: Deutsche Aktien mit .DE eingeben (z. B. SAP.DE, RHM.DE, ALV.DE), US-Aktien normal (z. B. AAPL, NVDA, MSFT).")
+        manual_ticker = st.text_input("Börsen-Kürzel (Ticker)", placeholder="z. B. SAP.DE oder AAPL").strip().upper()
+        manual_entry = st.number_input("Dein Kaufkurs (in € bzw. $ je nach Heimatbörse)", min_value=0.01, value=100.0, step=0.5)
+        
+        if st.button("💾 Aktie ins Depot übernehmen"):
+            if manual_ticker:
+                with st.spinner(f"Lade Live-Daten für {manual_ticker}..."):
+                    df = yf.download(manual_ticker, period="3mo", progress=False)
+                    if not df.empty and len(df) >= 15:
+                        close = df["Close"].squeeze()
+                        high = df["High"].squeeze()
+                        low = df["Low"].squeeze()
+                        curr_price = float(close.iloc[-1])
+                        atr = float(AverageTrueRange(high, low, close, window=14).average_true_range().iloc[-1])
+                        highest = max(curr_price, manual_entry)
+                        stop_loss = round(highest - (atr * state["agent_config"]["atr_stop_multiplier"]), 2)
+                        pnl_pct = round(((curr_price - manual_entry) / manual_entry) * 100, 2)
+                        name, isin = get_stock_details(manual_ticker)
+                        
+                        state["portfolio"].append({
+                            "ticker": manual_ticker,
+                            "name": name,
+                            "isin": isin,
+                            "entry_price": round(manual_entry, 2),
+                            "current_price": round(curr_price, 2),
+                            "highest_price": round(highest, 2),
+                            "stop_loss": stop_loss,
+                            "atr": round(atr, 2),
+                            "pnl_pct": pnl_pct,
+                            "sell_alert": curr_price <= stop_loss,
+                            "bought_at": "Bestand"
+                        })
+                        save_state(state)
+                        st.success(f"{name} wurde hinzugefügt!")
+                        st.rerun()
+                    else:
+                        st.error("Aktie nicht gefunden. Bitte Kürzel prüfen (bei deutschen Aktien '.DE' anhängen, z. B. SIE.DE).")
+
     portfolio = state.get("portfolio", [])
     if not portfolio:
         st.write("Aktuell keine offenen Positionen hinterlegt.")
@@ -108,4 +152,3 @@ with tab3:
     for h in reversed(hist):
         color = "🟢" if h["pnl_pct"] > 0 else "🔴"
         st.write(f"{color} **{h['name']}**: {h['pnl_pct']}% (geschlossen am {h['closed_at']})")
-
