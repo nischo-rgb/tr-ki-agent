@@ -23,7 +23,7 @@ def load_state():
             "min_score": 78,
             "atr_stop_multiplier": 2.0,
             "max_volatility_pct": 4.2,
-            "learning_note": "Initiale konservative Startparameter für großes Universum aktiv."
+            "learning_note": "Initiale Startparameter aktiv (Fokus: Dip-Käufe & Gewinn-Sicherung)."
         },
         "recommendations": [],
         "portfolio": [],
@@ -43,18 +43,13 @@ def self_optimize_agent(state):
         return config
 
     recent = history[-10:]
-    wins = sum(1 for t in recent if t["pnl_pct"] > 0)
-    win_rate = wins / len(recent)
+    avg_gain = sum(t["pnl_pct"] for t in recent) / len(recent)
 
-    if win_rate < 0.55:
-        config["min_score"] = min(92, config["min_score"] + 4)
-        config["max_volatility_pct"] = max(2.5, round(config["max_volatility_pct"] - 0.3, 1))
-        config["learning_note"] = f"Trefferquote bei {int(win_rate*100)}%. Agent hat Filter verschärft (Min-Score: {config['min_score']})."
-    elif win_rate > 0.75 and config["min_score"] > 75:
-        config["min_score"] = max(72, config["min_score"] - 2)
-        config["learning_note"] = f"Starke Trefferquote ({int(win_rate*100)}%). Parameter optimal kalibriert."
+    if avg_gain < 5.0:
+        config["min_score"] = min(92, config["min_score"] + 3)
+        config["learning_note"] = f"Durchschnittsrendite bei {avg_gain:.1f}%. Agent wählt noch stärkere Qualitätsaktien (Min-Score: {config['min_score']})."
     else:
-        config["learning_note"] = f"Trefferquote stabil bei {int(win_rate*100)}%. Keine Anpassung nötig."
+        config["learning_note"] = f"Starke Durchschnittsrendite (+{avg_gain:.1f}%). Strategie optimal kalibriert."
 
     return config
 
@@ -67,25 +62,32 @@ def check_market_regime():
     current = close.iloc[-1]
     return bool(current > sma200)
 
-def generate_ai_reasoning(stock_data):
+def generate_ai_reasoning(stock_data, is_dip=False):
     api_key = os.environ.get("GEMINI_API_KEY", "")
     if api_key:
         try:
             from google import genai
             client = genai.Client(api_key=api_key)
-            prompt = (
-                f"Du bist ein risikoaverser Aktien-Analyst. Erkläre in maximal 2 kurzen deutschen Sätzen, "
-                f"warum {stock_data['name']} (Score: {stock_data['score']}/100, RSI: {stock_data['rsi']}, "
-                f"3M-Momentum: {stock_data['mom_3m']}%) heute ein solider Kaufkandidat mit engem Stop-Loss ist."
-            )
+            if is_dip:
+                prompt = (
+                    f"Erkläre in maximal 2 kurzen deutschen Sätzen, warum {stock_data['name']} "
+                    f"(RSI: {stock_data['rsi']}, Rücksetzer vom Hoch) aktuell eine interessante Dip-Nachkauf-Chance ist."
+                )
+            else:
+                prompt = (
+                    f"Erkläre in maximal 2 kurzen deutschen Sätzen, warum {stock_data['name']} "
+                    f"(Score: {stock_data['score']}/100, RSI: {stock_data['rsi']}) heute ein starker Kaufkandidat ist."
+                )
             response = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
             return response.text.strip()
         except Exception:
             pass
 
+    if is_dip:
+        return f"Technischer Rücksetzer bei niedrigem RSI ({stock_data['rsi']}). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     return (
         f"Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI ({stock_data['rsi']}). "
-        f"Überdurchschnittliches 3M-Momentum (+{stock_data['mom_3m']}%) bei kontrollierter Volatilität."
+        f"Starkes 3M-Momentum (+{stock_data['mom_3m']}%) bei kontrollierter Volatilität."
     )
 
 def analyze_single_df(ticker, df, config):
@@ -100,48 +102,53 @@ def analyze_single_df(ticker, df, config):
         vol = df["Volume"].squeeze()
 
         curr_price = float(close.iloc[-1])
-        if curr_price < 5.0:  # Keine Pennystocks (hohes Verlustrisiko / Spread)
+        if curr_price < 5.0:
             return None
 
         sma50 = float(SMAIndicator(close, window=50).sma_indicator().iloc[-1])
         sma200 = float(SMAIndicator(close, window=200).sma_indicator().iloc[-1])
-        if not (curr_price > sma50 > sma200):
-            return None
-
+        rsi = float(RSIIndicator(close, window=14).rsi().iloc[-1])
         atr = float(AverageTrueRange(high, low, close, window=14).average_true_range().iloc[-1])
         atr_pct = (atr / curr_price) * 100
-        if atr_pct > config["max_volatility_pct"]:
-            return None
-
-        rsi = float(RSIIndicator(close, window=14).rsi().iloc[-1])
-        if rsi > 72 or rsi < 48:
-            return None
-
         roc3m = float(ROCIndicator(close, window=63).roc().iloc[-1])
         vol_avg = float(vol.rolling(20).mean().iloc[-1])
-        if vol_avg < 100000:  # Mindestliquidität für geringe Spreads bei Trade Republic
+        if vol_avg < 100000:
             return None
         vol_ratio = float(vol.iloc[-1] / vol_avg)
 
-        trend_score = 30
-        mom_score = min(25, max(0, roc3m * 1.1))
-        rsi_score = 15 if 53 <= rsi <= 66 else 8
-        vol_score = min(15, vol_ratio * 10)
-        vola_score = max(0, 15 - (atr_pct * 2.5))
+        # Modus A: Qualitäts-Dip im Aufwärtstrend (Kurs > SMA200, aber kurzfristig überverkauft)
+        is_dip_buy = (curr_price > sma200) and (rsi < 40) and (atr_pct <= config["max_volatility_pct"])
 
-        total_score = int(round(trend_score + mom_score + rsi_score + vol_score + vola_score))
+        # Modus B: Starker Trendfolger
+        is_trend_buy = (curr_price > sma50 > sma200) and (48 <= rsi <= 72) and (atr_pct <= config["max_volatility_pct"])
+
+        if not (is_dip_buy or is_trend_buy):
+            return None
+
+        if is_dip_buy:
+            total_score = int(round(80 + (40 - rsi)))
+            setup_type = "🛒 Dip-Chance"
+        else:
+            trend_score = 30
+            mom_score = min(25, max(0, roc3m * 1.1))
+            rsi_score = 15 if 53 <= rsi <= 66 else 8
+            vol_score = min(15, vol_ratio * 10)
+            vola_score = max(0, 15 - (atr_pct * 2.5))
+            total_score = int(round(trend_score + mom_score + rsi_score + vol_score + vola_score))
+            setup_type = "🚀 Trend-Kauf"
 
         if total_score >= config["min_score"]:
-            stop_loss = round(curr_price - (atr * config["atr_stop_multiplier"]), 2)
+            profit_target = round(curr_price * 1.12, 2)
             return {
                 "ticker": ticker,
                 "price": round(curr_price, 2),
-                "score": total_score,
-                "stop_loss": stop_loss,
+                "score": min(99, total_score),
+                "setup_type": setup_type,
+                "is_dip": is_dip_buy,
+                "profit_target": profit_target,
                 "atr": round(atr, 2),
                 "rsi": round(rsi, 1),
-                "mom_3m": round(roc3m, 1),
-                "risk_pct": round(((curr_price - stop_loss) / curr_price) * 100, 1)
+                "mom_3m": round(roc3m, 1)
             }
     except Exception:
         return None
@@ -153,49 +160,68 @@ def run_daily_scan():
     market_safe = check_market_regime()
     state["market_safe"] = market_safe
 
-    # 1. Bestehendes Portfolio & Trailing-Stops aktualisieren
+    # 1. Bestehendes Portfolio prüfen: KEINE Verlustverkäufe, sondern Dip-Alerts oder Gewinn-Sicherung
     updated_portfolio = []
     for pos in state["portfolio"]:
-        df = yf.download(pos["ticker"], period="5d", progress=False)
-        if not df.empty:
-            curr_price = float(df["Close"].squeeze().iloc[-1])
+        df = yf.download(pos["ticker"], period="6mo", progress=False)
+        if not df.empty and len(df) >= 20:
+            close = df["Close"].squeeze()
+            curr_price = float(close.iloc[-1])
+            rsi = float(RSIIndicator(close, window=14).rsi().iloc[-1])
             pos["current_price"] = round(curr_price, 2)
-            if curr_price > pos["highest_price"]:
+            pos["rsi"] = round(rsi, 1)
+
+            if curr_price > pos.get("highest_price", pos["entry_price"]):
                 pos["highest_price"] = round(curr_price, 2)
-                new_stop = round(curr_price - (pos["atr"] * config["atr_stop_multiplier"]), 2)
-                if new_stop > pos["stop_loss"]:
-                    pos["stop_loss"] = new_stop
-            pos["pnl_pct"] = round(((curr_price - pos["entry_price"]) / pos["entry_price"]) * 100, 2)
-            pos["sell_alert"] = curr_price <= pos["stop_loss"]
+
+            pnl_pct = round(((curr_price - pos["entry_price"]) / pos["entry_price"]) * 100, 2)
+            pos["pnl_pct"] = pnl_pct
+
+            # Dip-Nachkauf-Empfehlung: Position mindestens 5% im Minus UND RSI überverkauft (< 38)
+            pos["dip_alert"] = (pnl_pct <= -5.0) and (rsi < 38)
+
+            # Gewinn-Sicherung: Nur verkaufen, wenn Position mindestens +8% im Gewinn ist und vom Hoch zurücksetzt
+            min_profit_price = pos["entry_price"] * 1.05
+            trailing_take_profit = round(pos["highest_price"] - (pos.get("atr", curr_price * 0.03) * 2.0), 2)
+            
+            if pnl_pct >= 8.0 and trailing_take_profit > min_profit_price:
+                pos["take_profit_stop"] = trailing_take_profit
+                pos["sell_alert"] = curr_price <= trailing_take_profit
+            else:
+                pos["take_profit_stop"] = round(pos["entry_price"] * 1.10, 2)
+                pos["sell_alert"] = False
+
         updated_portfolio.append(pos)
     state["portfolio"] = updated_portfolio
 
-    # 2. Gesamtes Aktienuniversum im Batch-Modus scannen
+    # 2. Neues Aktienuniversum nach Trend- UND Dip-Chancen scannen
     candidates = []
     held_tickers = {p["ticker"] for p in state["portfolio"]}
     all_tickers = get_trade_republic_universe()
     state["scanned_count"] = len(all_tickers)
 
-    if market_safe:
-        batch_size = 60
-        for i in range(0, len(all_tickers), batch_size):
-            batch = [t for t in all_tickers[i:i + batch_size] if t not in held_tickers]
-            if not batch:
-                continue
-            try:
-                data = yf.download(batch, period="1y", group_by="ticker", progress=False, threads=True)
-                for ticker in batch:
-                    if len(batch) == 1:
-                        df_t = data
-                    else:
-                        if ticker not in data.columns.get_level_values(0):
-                            continue
-                        df_t = data[ticker]
-                    res = analyze_single_df(ticker, df_t, config)
-                    if res:
-                        candidates.append(res)
-            except Exception:
-                continue
+    batch_size = 60
+    for i in range(0, len(all_tickers), batch_size):
+        batch = [t for t in all_tickers[i:i + batch_size] if t not in held_tickers]
+        if not batch:
+            continue
+        try:
+            data = yf.download(batch, period="1y", group_by="ticker", progress=False, threads=True)
+            for ticker in batch:
+                if len(batch) == 1:
+                    df_t = data
+                else:
+                    if ticker not in data.columns.get_level_values(0):
+                        continue
+                    df_t = data[ticker]
+                res = analyze_single_df(ticker, df_t, config)
+                if res:
+                    # Bei roter Marktampel nur Dip-Chancen zulassen, keine Trend-Käufe
+                    if not market_safe and not res["is_dip"]:
+                        continue
+                    candidates.append(res)
+        except Exception:
+            continue
 
     candidates.sort(key=lambda x: x["score"], reverse=True)
     top_picks = candidates[:5]
@@ -204,7 +230,7 @@ def run_daily_scan():
         name, isin = get_stock_details(pick["ticker"])
         pick["name"] = name
         pick["isin"] = isin
-        pick["reason"] = generate_ai_reasoning(pick)
+        pick["reason"] = generate_ai_reasoning(pick, is_dip=pick["is_dip"])
 
     state["recommendations"] = top_picks
     state["last_updated"] = datetime.now().strftime("%d.%m.%Y %H:%M Uhr")
