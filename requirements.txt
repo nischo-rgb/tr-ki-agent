@@ -5,3 +5,4 @@ numpy
 ta
 google-genai
 lxml
+requests
