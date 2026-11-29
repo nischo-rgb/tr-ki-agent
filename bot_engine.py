@@ -182,7 +182,7 @@ def run_daily_scan():
                     continue
                 res = analyze_single_df(ticker, df_t, config)
                 if res and (market_safe or res["is_dip"]):
-                    candidates.append(res)
+                        candidates.append(res)
         except Exception:
             continue
     candidates.sort(key=lambda x: x["score"], reverse=True)
