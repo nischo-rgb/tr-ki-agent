@@ -47,7 +47,7 @@ def load_state():
         "trade_history": []
     }
 
-def save_state(state):
+def import base64
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(state, f, indent=2, ensure_ascii=False)
 
