@@ -1,5 +1,6 @@
 import json
 import os
+import requests
 from datetime import datetime
 import yfinance as yf
 import pandas as pd
@@ -9,7 +10,27 @@ from ta.momentum import RSIIndicator, ROCIndicator
 from ta.volatility import AverageTrueRange
 from universe import get_trade_republic_universe, get_stock_details
 
+NTFY_TOPIC = "tr-depot-nischo-2026"
+
 DATA_FILE = "bot_state.json"
+
+def send_push_notification(title, message, priority="default", tags="chart_with_upwards_trend"):
+    """Sendet eine sofortige Push-Nachricht an dein Android-Handy."""
+    if not NTFY_TOPIC or NTFY_TOPIC == "DEIN_KANALNAME":
+        return
+    try:
+        requests.post(
+            f"https://ntfy.sh{NTFY_TOPIC}",
+            data=message.encode("utf-8"),
+            headers={
+                "Title": title.encode("utf-8"),
+                "Priority": priority,
+                "Tags": tags
+            },
+            timeout=10
+        )
+    except Exception:
+        pass
 
 def load_state():
     if os.path.exists(DATA_FILE):
@@ -19,11 +40,12 @@ def load_state():
         "last_updated": "Noch nie",
         "market_safe": True,
         "scanned_count": 0,
+        "notified_today": [],
         "agent_config": {
             "min_score": 78,
             "atr_stop_multiplier": 2.0,
             "max_volatility_pct": 4.2,
-            "learning_note": "Initiale Startparameter aktiv (Fokus: Dip-Käufe & Gewinn-Sicherung)."
+            "learning_note": "Live-Überwachung aktiv (Fokus: Dip-Käufe & Gewinn-Sicherung)."
         },
         "recommendations": [],
         "portfolio": [],
@@ -47,7 +69,7 @@ def self_optimize_agent(state):
 
     if avg_gain < 5.0:
         config["min_score"] = min(92, config["min_score"] + 3)
-        config["learning_note"] = f"Durchschnittsrendite bei {avg_gain:.1f}%. Agent wählt noch stärkere Qualitätsaktien (Min-Score: {config['min_score']})."
+        config["learning_note"] = f"Durchschnittsrendite bei {avg_gain:.1f}%. Filter verschärft (Min-Score: {config['min_score']})."
     else:
         config["learning_note"] = f"Starke Durchschnittsrendite (+{avg_gain:.1f}%). Strategie optimal kalibriert."
 
@@ -71,7 +93,7 @@ def generate_ai_reasoning(stock_data, is_dip=False):
             if is_dip:
                 prompt = (
                     f"Erkläre in maximal 2 kurzen deutschen Sätzen, warum {stock_data['name']} "
-                    f"(RSI: {stock_data['rsi']}, Rücksetzer vom Hoch) aktuell eine interessante Dip-Nachkauf-Chance ist."
+                    f"(RSI: {stock_data['rsi']}) aktuell eine interessante Dip-Nachkauf-Chance ist."
                 )
             else:
                 prompt = (
@@ -116,10 +138,7 @@ def analyze_single_df(ticker, df, config):
             return None
         vol_ratio = float(vol.iloc[-1] / vol_avg)
 
-        # Modus A: Qualitäts-Dip im Aufwärtstrend (Kurs > SMA200, aber kurzfristig überverkauft)
         is_dip_buy = (curr_price > sma200) and (rsi < 40) and (atr_pct <= config["max_volatility_pct"])
-
-        # Modus B: Starker Trendfolger
         is_trend_buy = (curr_price > sma50 > sma200) and (48 <= rsi <= 72) and (atr_pct <= config["max_volatility_pct"])
 
         if not (is_dip_buy or is_trend_buy):
@@ -156,11 +175,16 @@ def analyze_single_df(ticker, df, config):
 
 def run_daily_scan():
     state = load_state()
+    today_str = datetime.now().strftime("%Y-%m-%d")
+    
+    # Anti-Spam Liste jeden Tag frisch zurücksetzen
+    notified = [x for x in state.get("notified_today", []) if x.startswith(today_str)]
+    
     config = self_optimize_agent(state)
     market_safe = check_market_regime()
     state["market_safe"] = market_safe
 
-    # 1. Bestehendes Portfolio prüfen: KEINE Verlustverkäufe, sondern Dip-Alerts oder Gewinn-Sicherung
+    # 1. Bestehendes Portfolio live überwachen
     updated_portfolio = []
     for pos in state["portfolio"]:
         df = yf.download(pos["ticker"], period="6mo", progress=False)
@@ -177,16 +201,36 @@ def run_daily_scan():
             pnl_pct = round(((curr_price - pos["entry_price"]) / pos["entry_price"]) * 100, 2)
             pos["pnl_pct"] = pnl_pct
 
-            # Dip-Nachkauf-Empfehlung: Position mindestens 5% im Minus UND RSI überverkauft (< 38)
-            pos["dip_alert"] = (pnl_pct <= -5.0) and (rsi < 38)
+            # Dip-Nachkauf-Alert prüfen & Push senden
+            is_dip = (pnl_pct <= -5.0) and (rsi < 38)
+            pos["dip_alert"] = is_dip
+            dip_key = f"{today_str}_DIP_{pos['ticker']}"
+            if is_dip and dip_key not in notified:
+                send_push_notification(
+                    title=f"🛒 Dip-Chance im Depot: {pos['name']}",
+                    message=f"Aktuell {pnl_pct}% ({curr_price}), RSI bei {round(rsi, 1)}. Guter Zeitpunkt zum Verbilligen in Trade Republic!",
+                    priority="high",
+                    tags="shopping_cart"
+                )
+                notified.append(dip_key)
 
-            # Gewinn-Sicherung: Nur verkaufen, wenn Position mindestens +8% im Gewinn ist und vom Hoch zurücksetzt
+            # Gewinn-Sicherung prüfen & Push senden
             min_profit_price = pos["entry_price"] * 1.05
             trailing_take_profit = round(pos["highest_price"] - (pos.get("atr", curr_price * 0.03) * 2.0), 2)
             
             if pnl_pct >= 8.0 and trailing_take_profit > min_profit_price:
                 pos["take_profit_stop"] = trailing_take_profit
-                pos["sell_alert"] = curr_price <= trailing_take_profit
+                is_sell = curr_price <= trailing_take_profit
+                pos["sell_alert"] = is_sell
+                sell_key = f"{today_str}_SELL_{pos['ticker']}"
+                if is_sell and sell_key not in notified:
+                    send_push_notification(
+                        title=f"💰 Gewinn sichern: {pos['name']} (+{pnl_pct}%)",
+                        message=f"Trailing-Take-Profit ({trailing_take_profit}) erreicht. Jetzt Gewinn in Trade Republic mitnehmen!",
+                        priority="high",
+                        tags="moneybag"
+                    )
+                    notified.append(sell_key)
             else:
                 pos["take_profit_stop"] = round(pos["entry_price"] * 1.10, 2)
                 pos["sell_alert"] = False
@@ -194,7 +238,7 @@ def run_daily_scan():
         updated_portfolio.append(pos)
     state["portfolio"] = updated_portfolio
 
-    # 2. Neues Aktienuniversum nach Trend- UND Dip-Chancen scannen
+    # 2. Neues Aktienuniversum scannen
     candidates = []
     held_tickers = {p["ticker"] for p in state["portfolio"]}
     all_tickers = get_trade_republic_universe()
@@ -207,34 +251,3 @@ def run_daily_scan():
             continue
         try:
             data = yf.download(batch, period="1y", group_by="ticker", progress=False, threads=True)
-            for ticker in batch:
-                if len(batch) == 1:
-                    df_t = data
-                else:
-                    if ticker not in data.columns.get_level_values(0):
-                        continue
-                    df_t = data[ticker]
-                res = analyze_single_df(ticker, df_t, config)
-                if res:
-                    # Bei roter Marktampel nur Dip-Chancen zulassen, keine Trend-Käufe
-                    if not market_safe and not res["is_dip"]:
-                        continue
-                    candidates.append(res)
-        except Exception:
-            continue
-
-    candidates.sort(key=lambda x: x["score"], reverse=True)
-    top_picks = candidates[:5]
-
-    for pick in top_picks:
-        name, isin = get_stock_details(pick["ticker"])
-        pick["name"] = name
-        pick["isin"] = isin
-        pick["reason"] = generate_ai_reasoning(pick, is_dip=pick["is_dip"])
-
-    state["recommendations"] = top_picks
-    state["last_updated"] = datetime.now().strftime("%d.%m.%Y %H:%M Uhr")
-    save_state(state)
-
-if __name__ == "__main__":
-    run_daily_scan()
