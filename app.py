@@ -1,4 +1,7 @@
 import streamlit as st
+import os
+for k, v in st.secrets.items():
+    os.environ[k] = str(v)
 import yfinance as yf
 from ta.volatility import AverageTrueRange
 from ta.momentum import RSIIndicator
