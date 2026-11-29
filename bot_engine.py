@@ -15,7 +15,6 @@ NTFY_TOPIC = "tr-depot-nischo-2026"
 DATA_FILE = "bot_state.json"
 
 def send_push_notification(title, message, priority="default", tags="chart_with_upwards_trend"):
-    """Sendet eine sofortige Push-Nachricht an dein Android-Handy."""
     if not NTFY_TOPIC or NTFY_TOPIC == "DEIN_KANALNAME":
         return
     try:
@@ -176,15 +175,12 @@ def analyze_single_df(ticker, df, config):
 def run_daily_scan():
     state = load_state()
     today_str = datetime.now().strftime("%Y-%m-%d")
-    
-    # Anti-Spam Liste jeden Tag frisch zurücksetzen
     notified = [x for x in state.get("notified_today", []) if x.startswith(today_str)]
     
     config = self_optimize_agent(state)
     market_safe = check_market_regime()
     state["market_safe"] = market_safe
 
-    # 1. Bestehendes Portfolio live überwachen
     updated_portfolio = []
     for pos in state["portfolio"]:
         df = yf.download(pos["ticker"], period="6mo", progress=False)
@@ -201,7 +197,6 @@ def run_daily_scan():
             pnl_pct = round(((curr_price - pos["entry_price"]) / pos["entry_price"]) * 100, 2)
             pos["pnl_pct"] = pnl_pct
 
-            # Dip-Nachkauf-Alert prüfen & Push senden
             is_dip = (pnl_pct <= -5.0) and (rsi < 38)
             pos["dip_alert"] = is_dip
             dip_key = f"{today_str}_DIP_{pos['ticker']}"
@@ -214,7 +209,6 @@ def run_daily_scan():
                 )
                 notified.append(dip_key)
 
-            # Gewinn-Sicherung prüfen & Push senden
             min_profit_price = pos["entry_price"] * 1.05
             trailing_take_profit = round(pos["highest_price"] - (pos.get("atr", curr_price * 0.03) * 2.0), 2)
             
@@ -238,7 +232,6 @@ def run_daily_scan():
         updated_portfolio.append(pos)
     state["portfolio"] = updated_portfolio
 
-    # 2. Neues Aktienuniversum scannen
     candidates = []
     held_tickers = {p["ticker"] for p in state["portfolio"]}
     all_tickers = get_trade_republic_universe()
@@ -251,3 +244,12 @@ def run_daily_scan():
             continue
         try:
             data = yf.download(batch, period="1y", group_by="ticker", progress=False, threads=True)
+            for ticker in batch:
+                if len(batch) == 1:
+                    df_t = data
+                else:
+                    if ticker not in data.columns.get_level_values(0):
+                        continue
+                    df_t = data[ticker]
+                res = analyze_single_df(ticker, df_t, config)
+                if res:
