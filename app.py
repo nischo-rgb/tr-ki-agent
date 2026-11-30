@@ -82,8 +82,8 @@ with tab1:
                     "bought_at": datetime.now(DE_TZ).strftime("%d.%m.%Y")
                 })
                 state["recommendations"] = [x for x in recs if x["ticker"] != r["ticker"]]
-                save_state(state)
-                st.rerun()
+                sync_msg = save_state(state)
+                st.info(sync_msg)
 
 with tab2:
     st.subheader("Mein Depot (Halten & Dip-Nachkäufe)")
@@ -124,9 +124,9 @@ with tab2:
                             "sell_alert": False,
                             "bought_at": "Bestand"
                         })
-                        save_state(state)
-                        st.success(f"{name} wurde in Euro (€) hinzugefügt!")
-                        st.rerun()
+                        sync_msg = save_state(state)
+                        st.success(f"{name} wurde hinzugefügt!")
+                        st.info(sync_msg)
                     else:
                         st.error("Aktie nicht gefunden. Bitte Börsen-Kürzel prüfen.")
 
@@ -151,8 +151,8 @@ with tab2:
                 if st.button("Neuen Ø-Kurs speichern", key=f"save_avg_{p['ticker']}"):
                     state["portfolio"][idx]["entry_price"] = round(new_avg, 2)
                     state["portfolio"][idx]["pnl_pct"] = round(((p["current_price"] - new_avg) / new_avg) * 100, 2)
-                    save_state(state)
-                    st.rerun()
+                    sync_msg = save_state(state)
+                    st.info(sync_msg)
 
             if st.button("💰 Mit Gewinn verkauft (Abschließen)", key=f"sell_{p['ticker']}"):
                 state["trade_history"].append({
@@ -163,8 +163,8 @@ with tab2:
                     "closed_at": datetime.now(DE_TZ).strftime("%d.%m.%Y")
                 })
                 state["portfolio"] = [x for x in portfolio if x["ticker"] != p["ticker"]]
-                save_state(state)
-                st.rerun()
+                sync_msg = save_state(state)
+                st.info(sync_msg)
 
 with tab3:
     st.subheader("Abgeschlossene Gewinn-Trades")
