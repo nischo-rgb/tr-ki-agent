@@ -23,6 +23,18 @@ def get_default_state():
         "trade_history": []
     }
 
+def get_creds():
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    repo = os.environ.get("GITHUB_REPO", "nischo-rgb/tr-ki-agent").strip()
+    if not token:
+        try:
+            import streamlit as st
+            token = str(st.secrets.get("GITHUB_TOKEN", "")).strip()
+            repo = str(st.secrets.get("GITHUB_REPO", "nischo-rgb/tr-ki-agent")).strip()
+        except Exception:
+            pass
+    return token, repo
+
 def send_push_notification(title, message, priority="default", tags="chart_with_upwards_trend"):
     if not NTFY_TOPIC:
         return
@@ -37,9 +49,7 @@ def send_push_notification(title, message, priority="default", tags="chart_with_
         pass
 
 def load_state():
-    token = os.environ.get("GITHUB_TOKEN", "").strip()
-    repo = os.environ.get("GITHUB_REPO", "nischo-rgb/tr-ki-agent").strip()
-
+    token, repo = get_creds()
     if token:
         try:
             url = "https://github.com" + repo + "/contents/" + DATA_FILE
@@ -72,20 +82,24 @@ def save_state(state):
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         f.write(content_str)
 
-    token = os.environ.get("GITHUB_TOKEN", "").strip()
-    repo = os.environ.get("GITHUB_REPO", "nischo-rgb/tr-ki-agent").strip()
-    if token:
-        try:
-            url = "https://github.com" + repo + "/contents/" + DATA_FILE
-            headers = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json"}
-            res = requests.get(url, headers=headers, timeout=10)
-            sha = res.json().get("sha") if res.status_code == 200 else None
-            payload = {
-                "message": "Sync portfolio & state",
-                "content": base64.b64encode(content_str.encode("utf-8")).decode("utf-8")
-            }
-            if sha:
-                payload["sha"] = sha
-            requests.put(url, headers=headers, json=payload, timeout=10)
-        except Exception:
-            pass
+    token, repo = get_creds()
+    if not token:
+        return "⚠️ Kein GitHub-Token gefunden (nur lokal gespeichert)"
+
+    try:
+        url = "https://github.com" + repo + "/contents/" + DATA_FILE
+        headers = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json"}
+        res = requests.get(url, headers=headers, timeout=10)
+        sha = res.json().get("sha") if res.status_code == 200 else None
+        payload = {
+            "message": "Sync portfolio & state",
+            "content": base64.b64encode(content_str.encode("utf-8")).decode("utf-8")
+        }
+        if sha:
+            payload["sha"] = sha
+        put_res = requests.put(url, headers=headers, json=payload, timeout=10)
+        if put_res.status_code in (200, 201):
+            return "✅ Dauerhaft auf GitHub gespeichert!"
+        return f"❌ GitHub-Fehler {put_res.status_code}: {put_res.json().get('message', '')}"
+    except Exception as e:
+        return f"❌ Verbindungsfehler: {e}"
