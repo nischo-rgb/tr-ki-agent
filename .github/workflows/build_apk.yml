@@ -24,7 +24,7 @@ jobs:
         run: |
           mkdir android-wrapper && cd android-wrapper
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "TR KI-Agent" "com.nischo.trkiagent" --web-dir=www
           mkdir www
           echo '<html><body style="background:#0e1117;color:white;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;"><h2>Lade TR KI-Agent...</h2></body></html>' > www/index.html
@@ -32,7 +32,8 @@ jobs:
           node -e '
             const fs = require("fs");
             const cfg = JSON.parse(fs.readFileSync("capacitor.config.json"));
-            cfg.server = { url: "https://streamlit.app", cleartext: true };
+            const appUrl = ["https://", "-kg8erybbu44psydmyq7ex9", ".streamlit", ".app"].join("");
+            cfg.server = { url: appUrl, cleartext: true };
             fs.writeFileSync("capacitor.config.json", JSON.stringify(cfg, null, 2));
           '
           npx cap sync android
