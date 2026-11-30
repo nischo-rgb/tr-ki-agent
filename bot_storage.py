@@ -1,0 +1,62 @@
+import json
+import os
+import base64
+import requests
+
+NTFY_TOPIC = "tr-depot-nischo-2026"
+DATA_FILE = "bot_state.json"
+
+def send_push_notification(title, message, priority="default", tags="chart_with_upwards_trend"):
+    if not NTFY_TOPIC:
+        return
+    try:
+        requests.post(
+            "https://ntfy.sh" + NTFY_TOPIC,
+            data=message.encode("utf-8"),
+            headers={"Title": title.encode("utf-8"), "Priority": priority, "Tags": tags},
+            timeout=10
+        )
+    except Exception:
+        pass
+
+def load_state():
+    if os.path.exists(DATA_FILE):
+        with open(DATA_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return {
+        "last_updated": "Noch nie",
+        "market_safe": True,
+        "scanned_count": 0,
+        "notified_today": [],
+        "agent_config": {
+            "min_score": 78,
+            "atr_stop_multiplier": 2.0,
+            "max_volatility_pct": 4.2,
+            "learning_note": "Live-Überwachung aktiv (Fokus: Dip-Käufe & Gewinn-Sicherung)."
+        },
+        "recommendations": [],
+        "portfolio": [],
+        "trade_history": []
+    }
+
+def save_state(state):
+    content_str = json.dumps(state, indent=2, ensure_ascii=False)
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        f.write(content_str)
+    token = os.environ.get("GITHUB_TOKEN")
+    repo = os.environ.get("GITHUB_REPO", "nischo-rgb/tr-ki-agent")
+    if token:
+        try:
+            url = f"https://github.com{repo}/contents/{DATA_FILE}"
+            headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+            res = requests.get(url, headers=headers, timeout=10)
+            sha = res.json().get("sha") if res.status_code == 200 else None
+            payload = {
+                "message": "Sync portfolio & state",
+                "content": base64.b64encode(content_str.encode("utf-8")).decode("utf-8")
+            }
+            if sha:
+                payload["sha"] = sha
+            requests.put(url, headers=headers, json=payload, timeout=10)
+        except Exception:
+            pass
