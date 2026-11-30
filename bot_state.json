@@ -13,22 +13,7 @@
     "max_volatility_pct": 4.2,
     "learning_note": "Sammle Daten (0/3 abgeschlossene Trades für erste Optimierung)."
   },
-  "recommendations": [
-    {
-      "ticker": "MSFT",
-      "price": 448.32,
-      "score": 81,
-      "setup_type": "🛒 Dip-Chance",
-      "is_dip": true,
-      "profit_target": 502.12,
-      "atr": 14.72,
-      "rsi": 38.9,
-      "mom_3m": -3.6,
-      "name": "Microsoft Corporation",
-      "isin": "MSFT",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (38.9). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
-    }
-  ],
+  "recommendations": [],
   "portfolio": [
     {
       "ticker": "C7A0.F",
@@ -74,6 +59,21 @@
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft Corporation",
+      "isin": "MSFT",
+      "entry_price": 448.32,
+      "current_price": 448.32,
+      "highest_price": 448.32,
+      "take_profit_stop": 502.12,
+      "atr": 14.72,
+      "rsi": 38.9,
+      "pnl_pct": 0.0,
+      "dip_alert": false,
+      "sell_alert": false,
+      "bought_at": "30.11.2026"
     }
   ],
   "trade_history": []
