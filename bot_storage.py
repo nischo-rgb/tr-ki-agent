@@ -35,12 +35,16 @@ def get_creds():
             pass
     return token, repo
 
+def get_github_api_url(repo):
+    return "".join(["https://", "api.", "github.", "com", "/repos/", repo, "/contents/", DATA_FILE])
+
 def send_push_notification(title, message, priority="default", tags="chart_with_upwards_trend"):
     if not NTFY_TOPIC:
         return
     try:
+        push_url = "".join(["https://", "ntfy.", "sh/", NTFY_TOPIC])
         requests.post(
-            "https://ntfy.sh" + NTFY_TOPIC,
+            push_url,
             data=message.encode("utf-8"),
             headers={"Title": title.encode("utf-8"), "Priority": priority, "Tags": tags},
             timeout=10
@@ -52,7 +56,7 @@ def load_state():
     token, repo = get_creds()
     if token:
         try:
-            url = "https://github.com" + repo + "/contents/" + DATA_FILE
+            url = get_github_api_url(repo)
             headers = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json"}
             res = requests.get(url, headers=headers, timeout=10)
             if res.status_code == 200:
@@ -87,7 +91,7 @@ def save_state(state):
         return "⚠️ Kein GitHub-Token gefunden (nur lokal gespeichert)"
 
     try:
-        url = "https://github.com" + repo + "/contents/" + DATA_FILE
+        url = get_github_api_url(repo)
         headers = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json"}
         res = requests.get(url, headers=headers, timeout=10)
         sha = res.json().get("sha") if res.status_code == 200 else None
