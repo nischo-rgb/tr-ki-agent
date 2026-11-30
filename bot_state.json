@@ -1,5 +1,5 @@
 {
-  "last_updated": "30.11.2026 16:37 Uhr",
+  "last_updated": "30.11.2026 17:53 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [],
@@ -9,7 +9,22 @@
     "max_volatility_pct": 4.2,
     "learning_note": "Sammle Daten (0/3 abgeschlossene Trades für erste Optimierung)."
   },
-  "recommendations": [],
+  "recommendations": [
+    {
+      "ticker": "MSFT",
+      "price": 450.72,
+      "score": 80,
+      "setup_type": "🛒 Dip-Chance",
+      "is_dip": true,
+      "profit_target": 504.81,
+      "atr": 14.49,
+      "rsi": 39.5,
+      "mom_3m": -3.2,
+      "name": "Microsoft Corporation",
+      "isin": "MSFT",
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (39.5). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+    }
+  ],
   "portfolio": [],
   "trade_history": []
 }
