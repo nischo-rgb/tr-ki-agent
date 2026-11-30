@@ -1,8 +1,10 @@
 {
-  "last_updated": "30.11.2026 17:53 Uhr",
-  "market_safe": false,
+  "last_updated": "30.11.2026 18:57 Uhr",
+  "market_safe": true,
   "scanned_count": 24,
-  "notified_today": [],
+  "notified_today": [
+    "2026-11-30_REC_DB1.DE"
+  ],
   "agent_config": {
     "min_score": 78,
     "atr_stop_multiplier": 2.0,
@@ -11,18 +13,46 @@
   },
   "recommendations": [
     {
-      "ticker": "MSFT",
-      "price": 450.72,
-      "score": 80,
-      "setup_type": "🛒 Dip-Chance",
-      "is_dip": true,
-      "profit_target": 504.81,
-      "atr": 14.49,
-      "rsi": 39.5,
-      "mom_3m": -3.2,
-      "name": "Microsoft Corporation",
-      "isin": "MSFT",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (39.5). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "ticker": "DB1.DE",
+      "price": 318.9,
+      "score": 86,
+      "setup_type": "🚀 Trend-Kauf",
+      "is_dip": false,
+      "profit_target": 357.17,
+      "atr": 5.8,
+      "rsi": 53.1,
+      "mom_3m": 14.3,
+      "name": "DEUTSCHE BOERSE AG            N",
+      "isin": "DB1.DE",
+      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (53.1). Starkes 3M-Momentum (+14.3%)."
+    },
+    {
+      "ticker": "MUV2.DE",
+      "price": 583.4,
+      "score": 84,
+      "setup_type": "🚀 Trend-Kauf",
+      "is_dip": false,
+      "profit_target": 653.41,
+      "atr": 9.51,
+      "rsi": 57.7,
+      "mom_3m": 11.5,
+      "name": "MUENCHENER RUECKVERS.-GES. AG N",
+      "isin": "MUV2.DE",
+      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (57.7). Starkes 3M-Momentum (+11.5%)."
+    },
+    {
+      "ticker": "LLY",
+      "price": 1276.06,
+      "score": 78,
+      "setup_type": "🚀 Trend-Kauf",
+      "is_dip": false,
+      "profit_target": 1429.19,
+      "atr": 37.44,
+      "rsi": 55.4,
+      "mom_3m": 20.1,
+      "name": "Eli Lilly and Company",
+      "isin": "LLY",
+      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (55.4). Starkes 3M-Momentum (+20.1%)."
     }
   ],
   "portfolio": [],
