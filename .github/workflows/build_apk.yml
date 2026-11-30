@@ -133,7 +133,7 @@ jobs:
                   ws.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
                   webView.setWebChromeClient(new WebChromeClient());
                   webView.setWebViewClient(new WebViewClient());
-                  String url = "https://" + "-kg8erybbu44psydmyq7ex9" + ".streamlit" + ".app";
+                  String url = "https://" + "tr-ki-agent-kg8erybbu44psydmyq7ex9" + ".streamlit" + ".app";
                   webView.loadUrl(url);
               }
               @Override
