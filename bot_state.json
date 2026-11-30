@@ -1,5 +1,5 @@
 {
-  "last_updated": "27.11.2026 22:04 Uhr",
+  "last_updated": "30.11.2026 10:22 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "agent_config": {
@@ -10,5 +10,6 @@
   },
   "recommendations": [],
   "portfolio": [],
-  "trade_history": []
+  "trade_history": [],
+  "notified_today": []
 }
