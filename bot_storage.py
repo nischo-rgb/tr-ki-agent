@@ -42,7 +42,8 @@ def load_state():
 
     if token:
         try:
-            url = f"https://github.com{repo}/contents/{DATA_FILE}"
+            url = "https://github.com" + repo + "/contents/" + DATA_FILE
+
             headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
             res = requests.get(url, headers=headers, timeout=10)
             if res.status_code == 200:
@@ -76,7 +77,7 @@ def save_state(state):
     repo = os.environ.get("GITHUB_REPO", "nischo-rgb/tr-ki-agent").strip()
     if token:
         try:
-            url = f"https://github.com{repo}/contents/{DATA_FILE}"
+            url = "https://github.com" + repo + "/contents/" + DATA_FILE
             headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
             res = requests.get(url, headers=headers, timeout=10)
             sha = res.json().get("sha") if res.status_code == 200 else None
