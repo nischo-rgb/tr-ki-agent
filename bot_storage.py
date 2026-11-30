@@ -20,9 +20,30 @@ def send_push_notification(title, message, priority="default", tags="chart_with_
         pass
 
 def load_state():
+    token = os.environ.get("GITHUB_TOKEN")
+    repo = os.environ.get("GITHUB_REPO", "nischo-rgb/tr-ki-agent")
+    
+    # 1. Zuerst direkt den aktuellen Stand von GitHub laden (dauerhafter Speicher)
+    if token:
+        try:
+            url = f"https://github.com{repo}/contents/{DATA_FILE}"
+            headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+            res = requests.get(url, headers=headers, timeout=10)
+            if res.status_code == 200:
+                content_b64 = res.json().get("content", "")
+                decoded = base64.b64decode(content_b64).decode("utf-8")
+                data = json.loads(decoded)
+                with open(DATA_FILE, "w", encoding="utf-8") as f:
+                    f.write(decoded)
+                return data
+        except Exception:
+            pass
+
+    # 2. Fallback: lokale Datei lesen
     if os.path.exists(DATA_FILE):
         with open(DATA_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
+
     return {
         "last_updated": "Noch nie",
         "market_safe": True,
