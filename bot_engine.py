@@ -1,55 +1,10 @@
-import json
-import os
-import requests
 from datetime import datetime
 import yfinance as yf
-import pandas as pd
-import numpy as np
 from ta.trend import SMAIndicator
 from ta.momentum import RSIIndicator, ROCIndicator
 from ta.volatility import AverageTrueRange
 from universe import get_trade_republic_universe, get_stock_details
-
-NTFY_TOPIC = "tr-depot-nischo-2026"
-DATA_FILE = "bot_state.json"
-
-def send_push_notification(title, message, priority="default", tags="chart_with_upwards_trend"):
-    if not NTFY_TOPIC:
-        return
-    try:
-        url = "https://ntfy.sh" + NTFY_TOPIC
-        requests.post(
-            url,
-            data=message.encode("utf-8"),
-            headers={"Title": title.encode("utf-8"), "Priority": priority, "Tags": tags},
-            timeout=10
-        )
-    except Exception:
-        pass
-
-def load_state():
-    if os.path.exists(DATA_FILE):
-        with open(DATA_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
-    return {
-        "last_updated": "Noch nie",
-        "market_safe": True,
-        "scanned_count": 0,
-        "notified_today": [],
-        "agent_config": {
-            "min_score": 78,
-            "atr_stop_multiplier": 2.0,
-            "max_volatility_pct": 4.2,
-            "learning_note": "Live-Überwachung aktiv (Fokus: Dip-Käufe & Gewinn-Sicherung)."
-        },
-        "recommendations": [],
-        "portfolio": [],
-        "trade_history": []
-    }
-
-def import base64
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(state, f, indent=2, ensure_ascii=False)
+from bot_storage import load_state, save_state, send_push_notification
 
 def self_optimize_agent(state):
     history = state.get("trade_history", [])
@@ -77,6 +32,7 @@ def generate_ai_reasoning(stock_data, is_dip=False):
     if is_dip:
         return f"Technischer Rücksetzer bei niedrigem RSI ({stock_data['rsi']}). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     return f"Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI ({stock_data['rsi']}). Starkes 3M-Momentum (+{stock_data['mom_3m']}%)."
+
 def analyze_single_df(ticker, df, config):
     try:
         df = df.dropna(subset=["Close", "High", "Low", "Volume"])
@@ -182,7 +138,7 @@ def run_daily_scan():
                     continue
                 res = analyze_single_df(ticker, df_t, config)
                 if res and (market_safe or res["is_dip"]):
-                        candidates.append(res)
+                    candidates.append(res)
         except Exception:
             continue
     candidates.sort(key=lambda x: x["score"], reverse=True)
