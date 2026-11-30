@@ -17,6 +17,10 @@ jobs:
           mkdir -p app/src/main/java/com/nischo/trkiagent
           mkdir -p app/src/main/res/values
           
+          cat << 'EOF' > gradle.properties
+          android.useAndroidX=true
+          EOF
+
           cat << 'EOF' > settings.gradle
           pluginManagement {
               repositories {
