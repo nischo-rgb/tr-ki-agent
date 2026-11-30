@@ -43,8 +43,7 @@ def load_state():
     if token:
         try:
             url = "https://github.com" + repo + "/contents/" + DATA_FILE
-
-            headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+            headers = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json"}
             res = requests.get(url, headers=headers, timeout=10)
             if res.status_code == 200:
                 content_b64 = res.json().get("content", "")
@@ -78,7 +77,7 @@ def save_state(state):
     if token:
         try:
             url = "https://github.com" + repo + "/contents/" + DATA_FILE
-            headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+            headers = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json"}
             res = requests.get(url, headers=headers, timeout=10)
             sha = res.json().get("sha") if res.status_code == 200 else None
             payload = {
