@@ -6,3 +6,4 @@ ta
 google-genai
 lxml
 requests
+pytz
