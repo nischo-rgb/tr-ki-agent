@@ -55,6 +55,22 @@
       "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (55.4). Starkes 3M-Momentum (+20.1%)."
     }
   ],
-  "portfolio": [],
+  "portfolio": [
+    {
+      "ticker": "C7A0.F",
+      "name": "Contemporary Amperex TechnologR",
+      "isin": "C7A0.F",
+      "entry_price": 44.14,
+      "current_price": 38.05,
+      "highest_price": 44.14,
+      "take_profit_stop": 48.55,
+      "atr": 1.7,
+      "rsi": 39.5,
+      "pnl_pct": -13.8,
+      "dip_alert": false,
+      "sell_alert": false,
+      "bought_at": "Bestand"
+    }
+  ],
   "trade_history": []
 }
