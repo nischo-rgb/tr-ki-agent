@@ -59,22 +59,15 @@
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
-    },
-    {
-      "ticker": "MSFT",
-      "name": "Microsoft Corporation",
-      "isin": "MSFT",
-      "entry_price": 448.32,
-      "current_price": 448.32,
-      "highest_price": 448.32,
-      "take_profit_stop": 502.12,
-      "atr": 14.72,
-      "rsi": 38.9,
-      "pnl_pct": 0.0,
-      "dip_alert": false,
-      "sell_alert": false,
-      "bought_at": "30.11.2026"
     }
   ],
-  "trade_history": []
+  "trade_history": [
+    {
+      "name": "Microsoft Corporation",
+      "entry": 448.32,
+      "exit": 448.32,
+      "pnl_pct": 0.0,
+      "closed_at": "30.11.2026"
+    }
+  ]
 }
