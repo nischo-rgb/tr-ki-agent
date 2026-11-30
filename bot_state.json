@@ -70,6 +70,21 @@
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
+    },
+    {
+      "ticker": "IREN",
+      "name": "IREN",
+      "isin": "IREN",
+      "entry_price": 17.74,
+      "current_price": 13.65,
+      "highest_price": 17.74,
+      "take_profit_stop": 19.51,
+      "atr": 2.23,
+      "rsi": 37.4,
+      "pnl_pct": -23.06,
+      "dip_alert": true,
+      "sell_alert": false,
+      "bought_at": "Bestand"
     }
   ],
   "trade_history": []
