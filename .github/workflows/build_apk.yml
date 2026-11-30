@@ -12,6 +12,12 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android Licenses
+        run: yes | sdkmanager --licenses || true
+
       - name: Build Native Android WebView App
         run: |
           mkdir -p app/src/main/java/com/nischo/trkiagent
@@ -19,6 +25,7 @@ jobs:
           
           cat << 'EOF' > gradle.properties
           android.useAndroidX=true
+          org.gradle.jvmargs=-Xmx2048m
           EOF
 
           cat << 'EOF' > settings.gradle
@@ -87,6 +94,7 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://android.com">
               <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
               <application
                   android:label="TR KI-Agent"
                   android:theme="@style/AppTheme"
@@ -94,7 +102,7 @@ jobs:
                   <activity
                       android:name=".MainActivity"
                       android:exported="true"
-                      android:configChanges="orientation|screenSize">
+                      android:configChanges="orientation|screenSize|keyboardHidden">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
                           <category android:name="android.intent.category.LAUNCHER" />
@@ -107,6 +115,7 @@ jobs:
           cat << 'EOF' > app/src/main/java/com/nischo/trkiagent/MainActivity.java
           package com.nischo.trkiagent;
           import android.os.Bundle;
+          import android.webkit.WebChromeClient;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
@@ -123,6 +132,10 @@ jobs:
                   ws.setJavaScriptEnabled(true);
                   ws.setDomStorageEnabled(true);
                   ws.setDatabaseEnabled(true);
+                  ws.setLoadWithOverviewMode(true);
+                  ws.setUseWideViewPort(true);
+                  ws.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+                  webView.setWebChromeClient(new WebChromeClient());
                   webView.setWebViewClient(new WebViewClient());
                   String url = "https://" + "-kg8erybbu44psydmyq7ex9" + ".streamlit" + ".app";
                   webView.loadUrl(url);
@@ -136,7 +149,7 @@ jobs:
           EOF
 
           gradle wrapper --gradle-version 8.5
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
