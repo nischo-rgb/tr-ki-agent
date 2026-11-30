@@ -85,6 +85,21 @@
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
+    },
+    {
+      "ticker": "NOW",
+      "name": "NOW",
+      "isin": "NOW",
+      "entry_price": 98.09,
+      "current_price": 83.81,
+      "highest_price": 98.09,
+      "take_profit_stop": 107.9,
+      "atr": 4.92,
+      "rsi": 30.8,
+      "pnl_pct": -14.56,
+      "dip_alert": true,
+      "sell_alert": false,
+      "bought_at": "Bestand"
     }
   ],
   "trade_history": []
