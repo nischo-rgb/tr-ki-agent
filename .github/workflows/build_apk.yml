@@ -12,12 +12,6 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Android Licenses
-        run: yes | sdkmanager --licenses || true
-
       - name: Build Native Android WebView App
         run: |
           mkdir -p app/src/main/java/com/nischo/trkiagent
