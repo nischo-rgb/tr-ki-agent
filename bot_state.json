@@ -1,5 +1,5 @@
 {
-  "last_updated": "01.12.2026 17:51 Uhr",
+  "last_updated": "01.12.2026 19:48 Uhr",
   "market_safe": true,
   "scanned_count": 24,
   "notified_today": [
@@ -16,17 +16,31 @@
   "recommendations": [
     {
       "ticker": "MSFT",
-      "price": 436.75,
+      "price": 437.68,
       "score": 86,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 489.16,
-      "atr": 14.56,
-      "rsi": 34.1,
-      "mom_3m": -5.1,
+      "profit_target": 490.2,
+      "atr": 14.7,
+      "rsi": 34.4,
+      "mom_3m": -4.9,
       "name": "Microsoft Corporation",
       "isin": "MSFT",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (34.1). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (34.4). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+    },
+    {
+      "ticker": "LLY",
+      "price": 1289.75,
+      "score": 81,
+      "setup_type": "🚀 Trend-Kauf",
+      "is_dip": false,
+      "profit_target": 1444.52,
+      "atr": 36.49,
+      "rsi": 58.0,
+      "mom_3m": 21.0,
+      "name": "Eli Lilly and Company",
+      "isin": "LLY",
+      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (58.0). Starkes 3M-Momentum (+21.0%)."
     },
     {
       "ticker": "SAP.DE",
@@ -43,18 +57,18 @@
       "reason": "Technischer Rücksetzer bei niedrigem RSI (39.9). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     },
     {
-      "ticker": "LLY",
-      "price": 1295.85,
+      "ticker": "DB1.DE",
+      "price": 319.8,
       "score": 79,
       "setup_type": "🚀 Trend-Kauf",
       "is_dip": false,
-      "profit_target": 1451.35,
-      "atr": 36.5,
-      "rsi": 59.0,
-      "mom_3m": 21.5,
-      "name": "Eli Lilly and Company",
-      "isin": "LLY",
-      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (59.0). Starkes 3M-Momentum (+21.5%)."
+      "profit_target": 358.18,
+      "atr": 5.67,
+      "rsi": 54.0,
+      "mom_3m": 12.6,
+      "name": "DEUTSCHE BOERSE AG            N",
+      "isin": "DB1.DE",
+      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (54.0). Starkes 3M-Momentum (+12.6%)."
     },
     {
       "ticker": "ADS.DE",
@@ -69,20 +83,6 @@
       "name": "adidas AG                     N",
       "isin": "ADS.DE",
       "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (54.3). Starkes 3M-Momentum (+15.7%)."
-    },
-    {
-      "ticker": "DB1.DE",
-      "price": 319.8,
-      "score": 78,
-      "setup_type": "🚀 Trend-Kauf",
-      "is_dip": false,
-      "profit_target": 358.18,
-      "atr": 5.67,
-      "rsi": 54.0,
-      "mom_3m": 12.6,
-      "name": "DEUTSCHE BOERSE AG            N",
-      "isin": "DB1.DE",
-      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (54.0). Starkes 3M-Momentum (+12.6%)."
     }
   ],
   "portfolio": [
@@ -106,12 +106,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 15.07,
+      "current_price": 15.06,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
       "rsi": 41.9,
-      "pnl_pct": -15.05,
+      "pnl_pct": -15.11,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -121,12 +121,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 82.26,
+      "current_price": 81.93,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 29.4,
-      "pnl_pct": -16.14,
+      "rsi": 29.1,
+      "pnl_pct": -16.47,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
