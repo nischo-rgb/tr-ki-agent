@@ -1,5 +1,5 @@
 {
-  "last_updated": "01.12.2026 11:29 Uhr",
+  "last_updated": "01.12.2026 13:47 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -15,17 +15,31 @@
   "recommendations": [
     {
       "ticker": "MSFT",
-      "price": 445.89,
+      "price": 446.23,
       "score": 82,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 499.4,
-      "atr": 14.67,
+      "profit_target": 499.78,
+      "atr": 14.68,
       "rsi": 38.5,
       "mom_3m": -3.8,
       "name": "Microsoft Corporation",
       "isin": "MSFT",
       "reason": "Technischer Rücksetzer bei niedrigem RSI (38.5). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+    },
+    {
+      "ticker": "SAP.DE",
+      "price": 189.12,
+      "score": 81,
+      "setup_type": "🛒 Dip-Chance",
+      "is_dip": true,
+      "profit_target": 211.81,
+      "atr": 5.64,
+      "rsi": 39.3,
+      "mom_3m": 1.9,
+      "name": "SAP SE                        I",
+      "isin": "SAP.DE",
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (39.3). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
@@ -49,12 +63,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 13.63,
+      "current_price": 13.64,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
       "rsi": 37.5,
-      "pnl_pct": -23.17,
+      "pnl_pct": -23.11,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -64,12 +78,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 82.99,
+      "current_price": 83.05,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
       "rsi": 30.4,
-      "pnl_pct": -15.39,
+      "pnl_pct": -15.33,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
