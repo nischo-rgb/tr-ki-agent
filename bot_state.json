@@ -1,5 +1,5 @@
 {
-  "last_updated": "03.12.2026 16:59 Uhr",
+  "last_updated": "03.12.2026 18:58 Uhr",
   "market_safe": true,
   "scanned_count": 24,
   "notified_today": [
@@ -16,17 +16,17 @@
   "recommendations": [
     {
       "ticker": "MSFT",
-      "price": 431.33,
+      "price": 433.11,
       "score": 88,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 483.09,
-      "atr": 14.07,
-      "rsi": 31.9,
-      "mom_3m": -8.3,
+      "profit_target": 485.08,
+      "atr": 14.09,
+      "rsi": 32.3,
+      "mom_3m": -8.0,
       "name": "Microsoft Corporation",
       "isin": "MSFT",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (31.9). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (32.3). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     },
     {
       "ticker": "SAP.DE",
@@ -49,12 +49,12 @@
       "name": "Contemporary Amperex TechnologR",
       "isin": "C7A0.F",
       "entry_price": 44.14,
-      "current_price": 38.42,
+      "current_price": 38.0,
       "highest_price": 44.14,
       "take_profit_stop": 48.55,
       "atr": 1.7,
-      "rsi": 40.9,
-      "pnl_pct": -12.96,
+      "rsi": 39.6,
+      "pnl_pct": -13.91,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -64,12 +64,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 15.45,
+      "current_price": 15.6,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
-      "rsi": 43.1,
-      "pnl_pct": -12.91,
+      "rsi": 43.6,
+      "pnl_pct": -12.06,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -79,12 +79,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 79.17,
+      "current_price": 80.96,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 26.4,
-      "pnl_pct": -19.29,
+      "rsi": 27.7,
+      "pnl_pct": -17.46,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
