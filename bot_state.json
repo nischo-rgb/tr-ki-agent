@@ -1,11 +1,12 @@
 {
-  "last_updated": "04.12.2026 15:06 Uhr",
-  "market_safe": true,
+  "last_updated": "04.12.2026 16:32 Uhr",
+  "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
     "2026-12-04_DIP_C7A0.F",
     "2026-12-04_DIP_NOW",
-    "2026-12-04_REC_MSFT"
+    "2026-12-04_REC_MSFT",
+    "2026-12-04_DIP_IREN"
   ],
   "agent_config": {
     "min_score": 78,
@@ -16,59 +17,17 @@
   "recommendations": [
     {
       "ticker": "MSFT",
-      "price": 431.05,
-      "score": 88,
+      "price": 418.68,
+      "score": 92,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 482.78,
-      "atr": 14.06,
-      "rsi": 31.9,
-      "mom_3m": -8.3,
+      "profit_target": 468.92,
+      "atr": 14.1,
+      "rsi": 28.0,
+      "mom_3m": -9.0,
       "name": "Microsoft Corporation",
       "isin": "MSFT",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (31.9). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
-    },
-    {
-      "ticker": "LLY",
-      "price": 1283.57,
-      "score": 83,
-      "setup_type": "🚀 Trend-Kauf",
-      "is_dip": false,
-      "profit_target": 1437.6,
-      "atr": 38.38,
-      "rsi": 54.5,
-      "mom_3m": 20.1,
-      "name": "Eli Lilly and Company",
-      "isin": "LLY",
-      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (54.5). Starkes 3M-Momentum (+20.1%)."
-    },
-    {
-      "ticker": "MA",
-      "price": 615.35,
-      "score": 78,
-      "setup_type": "🚀 Trend-Kauf",
-      "is_dip": false,
-      "profit_target": 689.19,
-      "atr": 12.84,
-      "rsi": 60.5,
-      "mom_3m": 14.0,
-      "name": "Mastercard Incorporated",
-      "isin": "MA",
-      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (60.5). Starkes 3M-Momentum (+14.0%)."
-    },
-    {
-      "ticker": "V",
-      "price": 397.11,
-      "score": 78,
-      "setup_type": "🚀 Trend-Kauf",
-      "is_dip": false,
-      "profit_target": 444.76,
-      "atr": 8.13,
-      "rsi": 60.2,
-      "mom_3m": 13.8,
-      "name": "Visa Inc.",
-      "isin": "V",
-      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (60.2). Starkes 3M-Momentum (+13.8%)."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (28.0). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
@@ -92,13 +51,13 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 15.04,
+      "current_price": 12.98,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
-      "rsi": 41.8,
-      "pnl_pct": -15.22,
-      "dip_alert": false,
+      "rsi": 36.9,
+      "pnl_pct": -26.83,
+      "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
     },
@@ -107,12 +66,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 80.98,
+      "current_price": 81.43,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 27.9,
-      "pnl_pct": -17.44,
+      "rsi": 28.9,
+      "pnl_pct": -16.98,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
