@@ -1,5 +1,5 @@
 {
-  "last_updated": "04.12.2026 22:16 Uhr",
+  "last_updated": "04.12.2026 23:19 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -17,11 +17,11 @@
   "recommendations": [
     {
       "ticker": "MSFT",
-      "price": 415.44,
+      "price": 415.53,
       "score": 93,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 465.29,
+      "profit_target": 465.39,
       "atr": 14.44,
       "rsi": 27.2,
       "mom_3m": -9.8,
@@ -66,12 +66,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 77.97,
+      "current_price": 77.99,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
       "rsi": 25.4,
-      "pnl_pct": -20.51,
+      "pnl_pct": -20.49,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
