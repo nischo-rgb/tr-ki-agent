@@ -1,5 +1,5 @@
 {
-  "last_updated": "08.12.2026 16:54 Uhr",
+  "last_updated": "08.12.2026 17:59 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -17,17 +17,17 @@
   "recommendations": [
     {
       "ticker": "MSFT",
-      "price": 430.94,
-      "score": 82,
+      "price": 431.9,
+      "score": 81,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 482.65,
-      "atr": 14.12,
-      "rsi": 38.2,
-      "mom_3m": -4.6,
+      "profit_target": 483.73,
+      "atr": 14.11,
+      "rsi": 38.9,
+      "mom_3m": -4.3,
       "name": "Microsoft Corporation",
       "isin": "MSFT",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (38.2). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (38.9). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
@@ -51,12 +51,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 11.86,
+      "current_price": 11.85,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
       "rsi": 34.5,
-      "pnl_pct": -33.15,
+      "pnl_pct": -33.2,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -66,12 +66,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 78.54,
+      "current_price": 77.58,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 28.8,
-      "pnl_pct": -19.93,
+      "rsi": 26.6,
+      "pnl_pct": -20.91,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
