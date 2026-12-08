@@ -1,5 +1,5 @@
 {
-  "last_updated": "08.12.2026 18:54 Uhr",
+  "last_updated": "08.12.2026 19:50 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -36,12 +36,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 12.18,
+      "current_price": 12.16,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
-      "rsi": 35.2,
-      "pnl_pct": -31.34,
+      "rsi": 35.1,
+      "pnl_pct": -31.45,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -51,12 +51,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 77.98,
+      "current_price": 78.31,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 27.6,
-      "pnl_pct": -20.5,
+      "rsi": 28.3,
+      "pnl_pct": -20.17,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
