@@ -1,5 +1,5 @@
 {
-  "last_updated": "09.12.2026 19:37 Uhr",
+  "last_updated": "09.12.2026 21:05 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -16,17 +16,17 @@
   "recommendations": [
     {
       "ticker": "MSFT",
-      "price": 422.46,
-      "score": 83,
+      "price": 418.37,
+      "score": 84,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 473.16,
-      "atr": 14.57,
-      "rsi": 36.9,
-      "mom_3m": -6.5,
+      "profit_target": 468.57,
+      "atr": 14.77,
+      "rsi": 35.8,
+      "mom_3m": -7.3,
       "name": "Microsoft Corporation",
       "isin": "MSFT",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (36.9). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (35.8). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
@@ -65,12 +65,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 78.16,
+      "current_price": 77.28,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 29.4,
-      "pnl_pct": -20.32,
+      "rsi": 28.7,
+      "pnl_pct": -21.22,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
