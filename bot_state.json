@@ -1,5 +1,5 @@
 {
-  "last_updated": "09.12.2026 10:46 Uhr",
+  "last_updated": "09.12.2026 12:34 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -20,12 +20,12 @@
       "name": "Contemporary Amperex TechnologR",
       "isin": "C7A0.F",
       "entry_price": 44.14,
-      "current_price": 34.52,
+      "current_price": 34.63,
       "highest_price": 44.14,
       "take_profit_stop": 48.55,
       "atr": 1.7,
-      "rsi": 32.0,
-      "pnl_pct": -21.79,
+      "rsi": 32.5,
+      "pnl_pct": -21.55,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
