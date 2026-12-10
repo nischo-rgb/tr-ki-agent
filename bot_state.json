@@ -1,11 +1,10 @@
 {
-  "last_updated": "09.12.2026 22:35 Uhr",
+  "last_updated": "10.12.2026 10:55 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
-    "2026-12-09_DIP_C7A0.F",
-    "2026-12-09_DIP_IREN",
-    "2026-12-09_DIP_NOW"
+    "2026-12-10_DIP_C7A0.F",
+    "2026-12-10_DIP_NOW"
   ],
   "agent_config": {
     "min_score": 78,
@@ -16,12 +15,12 @@
   "recommendations": [
     {
       "ticker": "MSFT",
-      "price": 420.34,
+      "price": 421.3,
       "score": 84,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 470.78,
-      "atr": 14.78,
+      "profit_target": 471.86,
+      "atr": 14.81,
       "rsi": 36.5,
       "mom_3m": -6.8,
       "name": "Microsoft Corporation",
@@ -35,12 +34,12 @@
       "name": "Contemporary Amperex TechnologR",
       "isin": "C7A0.F",
       "entry_price": 44.14,
-      "current_price": 34.49,
+      "current_price": 34.43,
       "highest_price": 44.14,
       "take_profit_stop": 48.55,
       "atr": 1.7,
-      "rsi": 31.9,
-      "pnl_pct": -21.86,
+      "rsi": 31.7,
+      "pnl_pct": -22.0,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -50,12 +49,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 13.12,
+      "current_price": 13.15,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
       "rsi": 39.1,
-      "pnl_pct": -26.04,
+      "pnl_pct": -25.87,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -65,12 +64,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 77.09,
+      "current_price": 77.27,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
       "rsi": 28.5,
-      "pnl_pct": -21.41,
+      "pnl_pct": -21.23,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
