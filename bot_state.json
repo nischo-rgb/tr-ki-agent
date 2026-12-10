@@ -1,10 +1,11 @@
 {
-  "last_updated": "10.12.2026 16:20 Uhr",
+  "last_updated": "10.12.2026 18:01 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
     "2026-12-10_DIP_C7A0.F",
-    "2026-12-10_DIP_NOW"
+    "2026-12-10_DIP_NOW",
+    "2026-12-10_REC_MSFT"
   ],
   "agent_config": {
     "min_score": 78,
@@ -15,17 +16,17 @@
   "recommendations": [
     {
       "ticker": "MSFT",
-      "price": 422.37,
-      "score": 84,
+      "price": 415.39,
+      "score": 86,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 473.05,
-      "atr": 14.52,
-      "rsi": 36.0,
-      "mom_3m": -7.7,
+      "profit_target": 465.24,
+      "atr": 14.83,
+      "rsi": 34.0,
+      "mom_3m": -9.2,
       "name": "Microsoft Corporation",
       "isin": "MSFT",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (36.0). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (34.0). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
@@ -34,12 +35,12 @@
       "name": "Contemporary Amperex TechnologR",
       "isin": "C7A0.F",
       "entry_price": 44.14,
-      "current_price": 34.42,
+      "current_price": 34.17,
       "highest_price": 44.14,
       "take_profit_stop": 48.55,
       "atr": 1.7,
-      "rsi": 31.7,
-      "pnl_pct": -22.02,
+      "rsi": 31.2,
+      "pnl_pct": -22.59,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -49,12 +50,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 12.86,
+      "current_price": 13.14,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
-      "rsi": 38.2,
-      "pnl_pct": -27.51,
+      "rsi": 38.9,
+      "pnl_pct": -25.93,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -64,12 +65,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 75.62,
+      "current_price": 75.19,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 26.6,
-      "pnl_pct": -22.91,
+      "rsi": 26.3,
+      "pnl_pct": -23.35,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
