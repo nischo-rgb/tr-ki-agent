@@ -1,5 +1,5 @@
 {
-  "last_updated": "11.12.2026 17:25 Uhr",
+  "last_updated": "11.12.2026 18:58 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -16,31 +16,17 @@
   "recommendations": [
     {
       "ticker": "SAP.DE",
-      "price": 182.22,
-      "score": 84,
+      "price": 183.12,
+      "score": 83,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 204.09,
+      "profit_target": 205.09,
       "atr": 5.39,
-      "rsi": 36.4,
-      "mom_3m": -2.6,
+      "rsi": 37.1,
+      "mom_3m": -2.1,
       "name": "SAP SE                        I",
       "isin": "SAP.DE",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (36.4). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
-    },
-    {
-      "ticker": "ADS.DE",
-      "price": 163.95,
-      "score": 81,
-      "setup_type": "🛒 Dip-Chance",
-      "is_dip": true,
-      "profit_target": 183.62,
-      "atr": 4.13,
-      "rsi": 39.4,
-      "mom_3m": 15.5,
-      "name": "adidas AG                     N",
-      "isin": "ADS.DE",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (39.4). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (37.1). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
@@ -49,12 +35,12 @@
       "name": "Contemporary Amperex TechnologR",
       "isin": "C7A0.F",
       "entry_price": 44.14,
-      "current_price": 35.19,
+      "current_price": 35.2,
       "highest_price": 44.14,
       "take_profit_stop": 48.55,
       "atr": 1.7,
       "rsi": 36.5,
-      "pnl_pct": -20.28,
+      "pnl_pct": -20.25,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -64,12 +50,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 11.73,
+      "current_price": 11.49,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
-      "rsi": 35.3,
-      "pnl_pct": -33.88,
+      "rsi": 34.7,
+      "pnl_pct": -35.23,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -79,12 +65,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 72.24,
+      "current_price": 71.25,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 23.9,
-      "pnl_pct": -26.35,
+      "rsi": 23.1,
+      "pnl_pct": -27.36,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
