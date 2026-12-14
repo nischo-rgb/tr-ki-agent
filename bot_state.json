@@ -1,5 +1,5 @@
 {
-  "last_updated": "14.12.2026 13:13 Uhr",
+  "last_updated": "14.12.2026 15:27 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -15,17 +15,17 @@
   "recommendations": [
     {
       "ticker": "SAP.DE",
-      "price": 183.72,
-      "score": 82,
+      "price": 183.08,
+      "score": 83,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 205.77,
+      "profit_target": 205.05,
       "atr": 5.15,
-      "rsi": 38.0,
-      "mom_3m": -1.5,
+      "rsi": 37.1,
+      "mom_3m": -1.9,
       "name": "SAP SE                        I",
       "isin": "SAP.DE",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (38.0). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (37.1). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
@@ -49,12 +49,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 11.21,
+      "current_price": 11.2,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
       "rsi": 34.0,
-      "pnl_pct": -36.81,
+      "pnl_pct": -36.87,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -64,12 +64,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 70.24,
+      "current_price": 70.17,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
       "rsi": 22.4,
-      "pnl_pct": -28.39,
+      "pnl_pct": -28.46,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
