@@ -1,10 +1,11 @@
 {
-  "last_updated": "14.12.2026 15:27 Uhr",
+  "last_updated": "14.12.2026 17:13 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
     "2026-12-14_DIP_IREN",
-    "2026-12-14_DIP_NOW"
+    "2026-12-14_DIP_NOW",
+    "2026-12-14_DIP_C7A0.F"
   ],
   "agent_config": {
     "min_score": 78,
@@ -14,18 +15,46 @@
   },
   "recommendations": [
     {
-      "ticker": "SAP.DE",
-      "price": 183.08,
-      "score": 83,
+      "ticker": "ADS.DE",
+      "price": 163.0,
+      "score": 82,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 205.05,
-      "atr": 5.15,
-      "rsi": 37.1,
-      "mom_3m": -1.9,
+      "profit_target": 182.56,
+      "atr": 4.04,
+      "rsi": 37.9,
+      "mom_3m": 12.7,
+      "name": "adidas AG                     N",
+      "isin": "ADS.DE",
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (37.9). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+    },
+    {
+      "ticker": "AAPL",
+      "price": 313.03,
+      "score": 81,
+      "setup_type": "🛒 Dip-Chance",
+      "is_dip": true,
+      "profit_target": 350.59,
+      "atr": 6.61,
+      "rsi": 39.0,
+      "mom_3m": 1.7,
+      "name": "Apple Inc.",
+      "isin": "AAPL",
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (39.0). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+    },
+    {
+      "ticker": "SAP.DE",
+      "price": 184.76,
+      "score": 80,
+      "setup_type": "🛒 Dip-Chance",
+      "is_dip": true,
+      "profit_target": 206.93,
+      "atr": 5.18,
+      "rsi": 39.5,
+      "mom_3m": -1.0,
       "name": "SAP SE                        I",
       "isin": "SAP.DE",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (37.1). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (39.5). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
@@ -34,13 +63,13 @@
       "name": "Contemporary Amperex TechnologR",
       "isin": "C7A0.F",
       "entry_price": 44.14,
-      "current_price": 35.59,
+      "current_price": 35.2,
       "highest_price": 44.14,
       "take_profit_stop": 48.55,
       "atr": 1.7,
-      "rsi": 38.3,
-      "pnl_pct": -19.37,
-      "dip_alert": false,
+      "rsi": 36.5,
+      "pnl_pct": -20.25,
+      "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
     },
@@ -49,12 +78,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 11.2,
+      "current_price": 10.99,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
-      "rsi": 34.0,
-      "pnl_pct": -36.87,
+      "rsi": 33.5,
+      "pnl_pct": -38.05,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -64,12 +93,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 70.17,
+      "current_price": 72.24,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 22.4,
-      "pnl_pct": -28.46,
+      "rsi": 26.8,
+      "pnl_pct": -26.35,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
