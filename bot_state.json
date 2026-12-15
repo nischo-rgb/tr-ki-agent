@@ -1,11 +1,12 @@
 {
-  "last_updated": "14.12.2026 22:53 Uhr",
+  "last_updated": "15.12.2026 10:50 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
-    "2026-12-14_DIP_IREN",
-    "2026-12-14_DIP_NOW",
-    "2026-12-14_DIP_C7A0.F"
+    "2026-12-15_DIP_C7A0.F",
+    "2026-12-15_DIP_IREN",
+    "2026-12-15_DIP_NOW",
+    "2026-12-15_REC_ADS.DE"
   ],
   "agent_config": {
     "min_score": 78,
@@ -15,12 +16,26 @@
   },
   "recommendations": [
     {
+      "ticker": "ADS.DE",
+      "price": 160.1,
+      "score": 86,
+      "setup_type": "🛒 Dip-Chance",
+      "is_dip": true,
+      "profit_target": 179.31,
+      "atr": 4.09,
+      "rsi": 33.8,
+      "mom_3m": 12.4,
+      "name": "adidas AG                     N",
+      "isin": "ADS.DE",
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (33.8). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+    },
+    {
       "ticker": "AAPL",
-      "price": 309.62,
+      "price": 309.78,
       "score": 84,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 346.77,
+      "profit_target": 346.95,
       "atr": 6.96,
       "rsi": 36.3,
       "mom_3m": 0.5,
@@ -29,32 +44,18 @@
       "reason": "Technischer Rücksetzer bei niedrigem RSI (36.3). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     },
     {
-      "ticker": "ADS.DE",
-      "price": 163.4,
-      "score": 82,
-      "setup_type": "🛒 Dip-Chance",
-      "is_dip": true,
-      "profit_target": 183.01,
-      "atr": 4.04,
-      "rsi": 38.5,
-      "mom_3m": 13.0,
-      "name": "adidas AG                     N",
-      "isin": "ADS.DE",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (38.5). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
-    },
-    {
       "ticker": "SAP.DE",
-      "price": 184.02,
+      "price": 183.56,
       "score": 82,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 206.1,
-      "atr": 5.19,
-      "rsi": 38.5,
-      "mom_3m": -1.4,
+      "profit_target": 205.59,
+      "atr": 5.02,
+      "rsi": 38.0,
+      "mom_3m": -2.4,
       "name": "SAP SE                        I",
       "isin": "SAP.DE",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (38.5). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (38.0). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
@@ -63,12 +64,12 @@
       "name": "Contemporary Amperex TechnologR",
       "isin": "C7A0.F",
       "entry_price": 44.14,
-      "current_price": 35.19,
+      "current_price": 34.95,
       "highest_price": 44.14,
       "take_profit_stop": 48.55,
       "atr": 1.7,
-      "rsi": 36.5,
-      "pnl_pct": -20.28,
+      "rsi": 35.8,
+      "pnl_pct": -20.82,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -78,12 +79,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 10.74,
+      "current_price": 10.75,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
       "rsi": 32.9,
-      "pnl_pct": -39.46,
+      "pnl_pct": -39.4,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -93,12 +94,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 72.59,
+      "current_price": 72.62,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
       "rsi": 27.4,
-      "pnl_pct": -26.0,
+      "pnl_pct": -25.97,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
