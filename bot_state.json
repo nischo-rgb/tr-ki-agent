@@ -1,5 +1,5 @@
 {
-  "last_updated": "16.12.2026 22:06 Uhr",
+  "last_updated": "16.12.2026 23:05 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -20,12 +20,12 @@
   "recommendations": [
     {
       "ticker": "AAPL",
-      "price": 306.03,
+      "price": 306.16,
       "score": 88,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 342.75,
-      "atr": 6.75,
+      "profit_target": 342.9,
+      "atr": 6.76,
       "rsi": 32.4,
       "mom_3m": -3.0,
       "name": "Apple Inc.",
@@ -111,12 +111,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 71.13,
+      "current_price": 71.17,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
       "rsi": 25.8,
-      "pnl_pct": -27.48,
+      "pnl_pct": -27.44,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
