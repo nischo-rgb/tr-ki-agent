@@ -1,5 +1,5 @@
 {
-  "last_updated": "16.12.2026 18:12 Uhr",
+  "last_updated": "16.12.2026 18:58 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -20,17 +20,17 @@
   "recommendations": [
     {
       "ticker": "AAPL",
-      "price": 304.5,
-      "score": 88,
+      "price": 306.53,
+      "score": 87,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 341.04,
-      "atr": 6.69,
-      "rsi": 31.7,
-      "mom_3m": -3.4,
+      "profit_target": 343.31,
+      "atr": 6.7,
+      "rsi": 32.7,
+      "mom_3m": -2.9,
       "name": "Apple Inc.",
       "isin": "AAPL",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (31.7). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (32.7). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     },
     {
       "ticker": "SAP.DE",
@@ -96,12 +96,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 10.9,
+      "current_price": 10.97,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
-      "rsi": 33.8,
-      "pnl_pct": -38.56,
+      "rsi": 33.9,
+      "pnl_pct": -38.16,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -111,12 +111,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 69.81,
+      "current_price": 70.03,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 24.8,
-      "pnl_pct": -28.83,
+      "rsi": 25.0,
+      "pnl_pct": -28.61,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
