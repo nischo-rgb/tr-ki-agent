@@ -1,5 +1,5 @@
 {
-  "last_updated": "16.12.2026 12:35 Uhr",
+  "last_updated": "16.12.2026 13:40 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -16,11 +16,11 @@
   "recommendations": [
     {
       "ticker": "AAPL",
-      "price": 310.75,
+      "price": 310.71,
       "score": 84,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 348.04,
+      "profit_target": 348.0,
       "atr": 6.98,
       "rsi": 36.3,
       "mom_3m": 0.5,
@@ -30,31 +30,31 @@
     },
     {
       "ticker": "DHL.DE",
-      "price": 55.68,
+      "price": 55.8,
       "score": 84,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 62.36,
+      "profit_target": 62.5,
       "atr": 1.14,
-      "rsi": 35.6,
-      "mom_3m": -0.6,
+      "rsi": 36.0,
+      "mom_3m": -0.4,
       "name": "DHL AG                        N",
       "isin": "DHL.DE",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (35.6). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (36.0). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     },
     {
       "ticker": "SAP.DE",
-      "price": 181.8,
+      "price": 181.08,
       "score": 84,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 203.62,
+      "profit_target": 202.81,
       "atr": 4.98,
-      "rsi": 36.3,
-      "mom_3m": -0.7,
+      "rsi": 35.6,
+      "mom_3m": -1.1,
       "name": "SAP SE                        I",
       "isin": "SAP.DE",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (36.3). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (35.6). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
