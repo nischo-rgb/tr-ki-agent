@@ -1,5 +1,5 @@
 {
-  "last_updated": "17.12.2026 18:26 Uhr",
+  "last_updated": "17.12.2026 18:59 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -32,12 +32,12 @@
     },
     {
       "ticker": "AAPL",
-      "price": 307.42,
+      "price": 307.31,
       "score": 84,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 344.31,
-      "atr": 6.54,
+      "profit_target": 344.19,
+      "atr": 6.56,
       "rsi": 36.0,
       "mom_3m": -1.9,
       "name": "Apple Inc.",
@@ -60,17 +60,17 @@
     },
     {
       "ticker": "LLY",
-      "price": 1233.14,
+      "price": 1234.03,
       "score": 81,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 1381.12,
-      "atr": 32.64,
-      "rsi": 39.2,
-      "mom_3m": 14.7,
+      "profit_target": 1382.11,
+      "atr": 32.62,
+      "rsi": 39.4,
+      "mom_3m": 14.8,
       "name": "Eli Lilly and Company",
       "isin": "LLY",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (39.2). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (39.4). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
@@ -94,12 +94,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 12.61,
+      "current_price": 12.51,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
-      "rsi": 41.5,
-      "pnl_pct": -28.92,
+      "rsi": 41.1,
+      "pnl_pct": -29.48,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -109,12 +109,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 72.34,
+      "current_price": 72.98,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 29.3,
-      "pnl_pct": -26.25,
+      "rsi": 30.8,
+      "pnl_pct": -25.6,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
