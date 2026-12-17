@@ -1,5 +1,5 @@
 {
-  "last_updated": "17.12.2026 12:27 Uhr",
+  "last_updated": "17.12.2026 13:05 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -18,11 +18,11 @@
   "recommendations": [
     {
       "ticker": "AAPL",
-      "price": 305.11,
+      "price": 305.02,
       "score": 88,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 341.72,
+      "profit_target": 341.62,
       "atr": 6.73,
       "rsi": 32.4,
       "mom_3m": -3.0,
@@ -32,45 +32,59 @@
     },
     {
       "ticker": "ADS.DE",
-      "price": 160.6,
-      "score": 83,
+      "price": 159.45,
+      "score": 85,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 179.87,
+      "profit_target": 178.58,
       "atr": 4.09,
-      "rsi": 37.3,
-      "mom_3m": 12.2,
+      "rsi": 34.5,
+      "mom_3m": 11.4,
       "name": "adidas AG                     N",
       "isin": "ADS.DE",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (37.3). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (34.5). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     },
     {
       "ticker": "DHL.DE",
-      "price": 56.08,
-      "score": 81,
+      "price": 55.92,
+      "score": 82,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 62.81,
+      "profit_target": 62.63,
       "atr": 1.12,
-      "rsi": 38.9,
-      "mom_3m": -2.3,
+      "rsi": 37.9,
+      "mom_3m": -2.5,
       "name": "DHL AG                        N",
       "isin": "DHL.DE",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (38.9). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (37.9). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     },
     {
       "ticker": "SAP.DE",
-      "price": 182.08,
+      "price": 182.22,
       "score": 81,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 203.93,
+      "profit_target": 204.09,
       "atr": 5.02,
-      "rsi": 38.7,
-      "mom_3m": -0.4,
+      "rsi": 38.9,
+      "mom_3m": -0.3,
       "name": "SAP SE                        I",
       "isin": "SAP.DE",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (38.7). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (38.9). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+    },
+    {
+      "ticker": "DB1.DE",
+      "price": 305.1,
+      "score": 80,
+      "setup_type": "🛒 Dip-Chance",
+      "is_dip": true,
+      "profit_target": 341.71,
+      "atr": 6.21,
+      "rsi": 40.0,
+      "mom_3m": 9.0,
+      "name": "DEUTSCHE BOERSE AG            N",
+      "isin": "DB1.DE",
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (40.0). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
@@ -109,12 +123,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 70.92,
+      "current_price": 70.9,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
       "rsi": 25.8,
-      "pnl_pct": -27.7,
+      "pnl_pct": -27.72,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
