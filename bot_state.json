@@ -1,5 +1,5 @@
 {
-  "last_updated": "17.12.2026 10:38 Uhr",
+  "last_updated": "17.12.2026 11:33 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -32,45 +32,45 @@
     },
     {
       "ticker": "ADS.DE",
-      "price": 159.25,
-      "score": 86,
+      "price": 160.45,
+      "score": 83,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 178.36,
-      "atr": 4.05,
-      "rsi": 34.3,
-      "mom_3m": 11.2,
+      "profit_target": 179.7,
+      "atr": 4.09,
+      "rsi": 36.9,
+      "mom_3m": 12.1,
       "name": "adidas AG                     N",
       "isin": "ADS.DE",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (34.3). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (36.9). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     },
     {
       "ticker": "DHL.DE",
-      "price": 55.88,
-      "score": 82,
-      "setup_type": "🛒 Dip-Chance",
-      "is_dip": true,
-      "profit_target": 62.59,
-      "atr": 1.1,
-      "rsi": 37.7,
-      "mom_3m": -2.6,
-      "name": "DHL AG                        N",
-      "isin": "DHL.DE",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (37.7). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
-    },
-    {
-      "ticker": "SAP.DE",
-      "price": 182.42,
+      "price": 56.1,
       "score": 81,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 204.31,
+      "profit_target": 62.83,
+      "atr": 1.12,
+      "rsi": 39.0,
+      "mom_3m": -2.2,
+      "name": "DHL AG                        N",
+      "isin": "DHL.DE",
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (39.0). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+    },
+    {
+      "ticker": "SAP.DE",
+      "price": 182.54,
+      "score": 81,
+      "setup_type": "🛒 Dip-Chance",
+      "is_dip": true,
+      "profit_target": 204.44,
       "atr": 5.02,
-      "rsi": 39.2,
+      "rsi": 39.4,
       "mom_3m": -0.2,
       "name": "SAP SE                        I",
       "isin": "SAP.DE",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (39.2). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (39.4). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
@@ -79,12 +79,12 @@
       "name": "Contemporary Amperex TechnologR",
       "isin": "C7A0.F",
       "entry_price": 44.14,
-      "current_price": 36.18,
+      "current_price": 36.01,
       "highest_price": 44.14,
       "take_profit_stop": 48.55,
       "atr": 1.7,
-      "rsi": 41.9,
-      "pnl_pct": -18.03,
+      "rsi": 41.1,
+      "pnl_pct": -18.42,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
