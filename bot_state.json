@@ -1,5 +1,5 @@
 {
-  "last_updated": "17.12.2026 18:59 Uhr",
+  "last_updated": "17.12.2026 19:40 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -32,17 +32,17 @@
     },
     {
       "ticker": "AAPL",
-      "price": 307.31,
-      "score": 84,
+      "price": 306.92,
+      "score": 85,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 344.19,
-      "atr": 6.56,
-      "rsi": 36.0,
-      "mom_3m": -1.9,
+      "profit_target": 343.75,
+      "atr": 6.57,
+      "rsi": 35.5,
+      "mom_3m": -2.1,
       "name": "Apple Inc.",
       "isin": "AAPL",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (36.0). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (35.5). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     },
     {
       "ticker": "DHL.DE",
@@ -60,17 +60,17 @@
     },
     {
       "ticker": "LLY",
-      "price": 1234.03,
-      "score": 81,
+      "price": 1235.19,
+      "score": 80,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 1382.11,
+      "profit_target": 1383.41,
       "atr": 32.62,
-      "rsi": 39.4,
-      "mom_3m": 14.8,
+      "rsi": 39.6,
+      "mom_3m": 15.0,
       "name": "Eli Lilly and Company",
       "isin": "LLY",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (39.4). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (39.6). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
@@ -94,12 +94,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 12.51,
+      "current_price": 12.54,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
-      "rsi": 41.1,
-      "pnl_pct": -29.48,
+      "rsi": 41.2,
+      "pnl_pct": -29.31,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -109,12 +109,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 72.98,
+      "current_price": 73.37,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 30.8,
-      "pnl_pct": -25.6,
+      "rsi": 31.6,
+      "pnl_pct": -25.2,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
