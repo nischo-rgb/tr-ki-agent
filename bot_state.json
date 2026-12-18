@@ -1,5 +1,5 @@
 {
-  "last_updated": "18.12.2026 22:02 Uhr",
+  "last_updated": "18.12.2026 22:58 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -17,17 +17,17 @@
   "recommendations": [
     {
       "ticker": "LLY",
-      "price": 1235.23,
-      "score": 81,
+      "price": 1232.42,
+      "score": 82,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 1383.46,
+      "profit_target": 1380.31,
       "atr": 33.15,
-      "rsi": 38.6,
-      "mom_3m": 13.3,
+      "rsi": 38.1,
+      "mom_3m": 13.0,
       "name": "Eli Lilly and Company",
       "isin": "LLY",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (38.6). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (38.1). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
@@ -66,12 +66,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 74.51,
+      "current_price": 74.5,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 33.4,
-      "pnl_pct": -24.04,
+      "rsi": 33.3,
+      "pnl_pct": -24.05,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
