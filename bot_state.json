@@ -1,5 +1,5 @@
 {
-  "last_updated": "18.12.2026 12:28 Uhr",
+  "last_updated": "18.12.2026 13:08 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -30,17 +30,17 @@
     },
     {
       "ticker": "ADS.DE",
-      "price": 160.0,
-      "score": 82,
+      "price": 160.5,
+      "score": 81,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 179.2,
-      "atr": 4.09,
-      "rsi": 37.8,
-      "mom_3m": 9.0,
+      "profit_target": 179.76,
+      "atr": 4.14,
+      "rsi": 38.9,
+      "mom_3m": 9.3,
       "name": "adidas AG                     N",
       "isin": "ADS.DE",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (37.8). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (38.9). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     },
     {
       "ticker": "LLY",
@@ -63,12 +63,12 @@
       "name": "Contemporary Amperex TechnologR",
       "isin": "C7A0.F",
       "entry_price": 44.14,
-      "current_price": 35.54,
+      "current_price": 35.56,
       "highest_price": 44.14,
       "take_profit_stop": 48.55,
       "atr": 1.7,
       "rsi": 40.2,
-      "pnl_pct": -19.48,
+      "pnl_pct": -19.44,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
