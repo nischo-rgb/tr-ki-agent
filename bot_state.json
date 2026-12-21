@@ -1,5 +1,5 @@
 {
-  "last_updated": "21.12.2026 18:30 Uhr",
+  "last_updated": "21.12.2026 19:33 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -14,17 +14,17 @@
   "recommendations": [
     {
       "ticker": "LLY",
-      "price": 1218.86,
+      "price": 1216.76,
       "score": 84,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 1365.12,
-      "atr": 32.34,
-      "rsi": 36.2,
-      "mom_3m": 11.6,
+      "profit_target": 1362.77,
+      "atr": 32.32,
+      "rsi": 35.9,
+      "mom_3m": 11.4,
       "name": "Eli Lilly and Company",
       "isin": "LLY",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (36.2). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (35.9). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
@@ -33,12 +33,12 @@
       "name": "Contemporary Amperex TechnologR",
       "isin": "C7A0.F",
       "entry_price": 44.14,
-      "current_price": 36.96,
+      "current_price": 36.99,
       "highest_price": 44.14,
       "take_profit_stop": 48.55,
       "atr": 1.7,
-      "rsi": 46.5,
-      "pnl_pct": -16.27,
+      "rsi": 46.6,
+      "pnl_pct": -16.2,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -48,12 +48,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 12.9,
+      "current_price": 13.01,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
-      "rsi": 43.1,
-      "pnl_pct": -27.28,
+      "rsi": 43.5,
+      "pnl_pct": -26.66,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -63,12 +63,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 73.96,
+      "current_price": 73.84,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 32.9,
-      "pnl_pct": -24.6,
+      "rsi": 32.8,
+      "pnl_pct": -24.72,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
