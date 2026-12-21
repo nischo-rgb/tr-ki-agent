@@ -1,5 +1,5 @@
 {
-  "last_updated": "21.12.2026 19:33 Uhr",
+  "last_updated": "21.12.2026 20:30 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -14,17 +14,17 @@
   "recommendations": [
     {
       "ticker": "LLY",
-      "price": 1216.76,
-      "score": 84,
+      "price": 1223.04,
+      "score": 83,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 1362.77,
-      "atr": 32.32,
-      "rsi": 35.9,
-      "mom_3m": 11.4,
+      "profit_target": 1369.8,
+      "atr": 32.33,
+      "rsi": 37.0,
+      "mom_3m": 12.0,
       "name": "Eli Lilly and Company",
       "isin": "LLY",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (35.9). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
+      "reason": "Technischer Rücksetzer bei niedrigem RSI (37.0). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
     }
   ],
   "portfolio": [
@@ -48,12 +48,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 17.74,
-      "current_price": 13.01,
+      "current_price": 12.9,
       "highest_price": 17.74,
       "take_profit_stop": 19.51,
       "atr": 2.23,
-      "rsi": 43.5,
-      "pnl_pct": -26.66,
+      "rsi": 43.1,
+      "pnl_pct": -27.28,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -63,12 +63,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 73.84,
+      "current_price": 73.77,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
       "rsi": 32.8,
-      "pnl_pct": -24.72,
+      "pnl_pct": -24.79,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
