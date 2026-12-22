@@ -1,5 +1,5 @@
 {
-  "last_updated": "22.12.2026 16:37 Uhr",
+  "last_updated": "22.12.2026 17:39 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
@@ -11,34 +11,19 @@
     "max_volatility_pct": 4.2,
     "learning_note": "Sammle Daten (1/3 abgeschlossene Trades für erste Optimierung)."
   },
-  "recommendations": [
-    {
-      "ticker": "LLY",
-      "price": 1230.42,
-      "score": 81,
-      "setup_type": "🛒 Dip-Chance",
-      "is_dip": true,
-      "profit_target": 1378.07,
-      "atr": 32.37,
-      "rsi": 39.0,
-      "mom_3m": 14.6,
-      "name": "Eli Lilly and Company",
-      "isin": "LLY",
-      "reason": "Technischer Rücksetzer bei niedrigem RSI (39.0). Attraktives Niveau, um den Einstiegskurs zu verbilligen."
-    }
-  ],
+  "recommendations": [],
   "portfolio": [
     {
       "ticker": "C7A0.F",
       "name": "Contemporary Amperex TechnologR",
       "isin": "C7A0.F",
       "entry_price": 44.14,
-      "current_price": 35.8,
+      "current_price": 36.19,
       "highest_price": 44.14,
       "take_profit_stop": 48.55,
       "atr": 1.7,
-      "rsi": 42.4,
-      "pnl_pct": -18.89,
+      "rsi": 43.7,
+      "pnl_pct": -18.01,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -48,12 +33,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 15.87,
-      "current_price": 11.63,
+      "current_price": 11.45,
       "highest_price": 17.74,
       "take_profit_stop": 17.46,
       "atr": 2.23,
-      "rsi": 39.1,
-      "pnl_pct": -26.72,
+      "rsi": 38.5,
+      "pnl_pct": -27.85,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -63,12 +48,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 72.9,
+      "current_price": 72.63,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 31.8,
-      "pnl_pct": -25.68,
+      "rsi": 31.4,
+      "pnl_pct": -25.96,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
