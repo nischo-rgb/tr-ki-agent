@@ -1,9 +1,10 @@
 {
-  "last_updated": "22.12.2026 17:39 Uhr",
+  "last_updated": "22.12.2026 18:33 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
-    "2026-12-22_DIP_NOW"
+    "2026-12-22_DIP_NOW",
+    "2026-12-22_DIP_IREN"
   ],
   "agent_config": {
     "min_score": 78,
@@ -33,13 +34,13 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 15.87,
-      "current_price": 11.45,
+      "current_price": 11.27,
       "highest_price": 17.74,
       "take_profit_stop": 17.46,
       "atr": 2.23,
-      "rsi": 38.5,
-      "pnl_pct": -27.85,
-      "dip_alert": false,
+      "rsi": 38.0,
+      "pnl_pct": -28.99,
+      "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
     },
@@ -48,12 +49,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 72.63,
+      "current_price": 72.59,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
       "rsi": 31.4,
-      "pnl_pct": -25.96,
+      "pnl_pct": -26.0,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
