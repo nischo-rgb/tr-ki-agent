@@ -1,9 +1,9 @@
 {
-  "last_updated": "21.12.2026 23:04 Uhr",
+  "last_updated": "22.12.2026 09:45 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [
-    "2026-12-21_DIP_NOW"
+    "2026-12-22_DIP_NOW"
   ],
   "agent_config": {
     "min_score": 78,
@@ -14,12 +14,12 @@
   "recommendations": [
     {
       "ticker": "LLY",
-      "price": 1227.85,
+      "price": 1227.71,
       "score": 82,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 1375.19,
-      "atr": 32.42,
+      "profit_target": 1375.04,
+      "atr": 32.43,
       "rsi": 38.0,
       "mom_3m": 12.5,
       "name": "Eli Lilly and Company",
@@ -33,12 +33,12 @@
       "name": "Contemporary Amperex TechnologR",
       "isin": "C7A0.F",
       "entry_price": 44.14,
-      "current_price": 36.99,
+      "current_price": 36.1,
       "highest_price": 44.14,
       "take_profit_stop": 48.55,
       "atr": 1.7,
-      "rsi": 46.6,
-      "pnl_pct": -16.2,
+      "rsi": 42.6,
+      "pnl_pct": -18.21,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -63,12 +63,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 73.41,
+      "current_price": 73.4,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
       "rsi": 32.4,
-      "pnl_pct": -25.16,
+      "pnl_pct": -25.17,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
