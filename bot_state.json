@@ -1,5 +1,5 @@
 {
-  "last_updated": "23.12.2026 09:45 Uhr",
+  "last_updated": "23.12.2026 10:41 Uhr",
   "market_safe": false,
   "scanned_count": 24,
   "notified_today": [],
@@ -12,12 +12,12 @@
   "recommendations": [
     {
       "ticker": "LLY",
-      "price": 1230.34,
+      "price": 1229.56,
       "score": 82,
       "setup_type": "🛒 Dip-Chance",
       "is_dip": true,
-      "profit_target": 1377.98,
-      "atr": 32.49,
+      "profit_target": 1377.11,
+      "atr": 32.47,
       "rsi": 38.0,
       "mom_3m": 12.5,
       "name": "Eli Lilly and Company",
