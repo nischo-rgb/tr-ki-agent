@@ -1,5 +1,5 @@
 {
-  "last_updated": "24.12.2026 16:38 Uhr",
+  "last_updated": "24.12.2026 17:37 Uhr",
   "market_safe": true,
   "scanned_count": 24,
   "notified_today": [
@@ -27,6 +27,20 @@
       "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (63.0). Starkes 3M-Momentum (+16.7%)."
     },
     {
+      "ticker": "V",
+      "price": 416.54,
+      "score": 81,
+      "setup_type": "🚀 Trend-Kauf",
+      "is_dip": false,
+      "profit_target": 466.52,
+      "atr": 7.17,
+      "rsi": 65.9,
+      "mom_3m": 21.6,
+      "name": "Visa Inc.",
+      "isin": "V",
+      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (65.9). Starkes 3M-Momentum (+21.6%)."
+    },
+    {
       "ticker": "AIR.DE",
       "price": 210.4,
       "score": 79,
@@ -42,17 +56,17 @@
     },
     {
       "ticker": "MA",
-      "price": 637.51,
+      "price": 636.99,
       "score": 79,
       "setup_type": "🚀 Trend-Kauf",
       "is_dip": false,
-      "profit_target": 714.01,
-      "atr": 11.2,
-      "rsi": 64.3,
-      "mom_3m": 20.5,
+      "profit_target": 713.43,
+      "atr": 11.22,
+      "rsi": 64.0,
+      "mom_3m": 20.4,
       "name": "Mastercard Incorporated",
       "isin": "MA",
-      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (64.3). Starkes 3M-Momentum (+20.5%)."
+      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (64.0). Starkes 3M-Momentum (+20.4%)."
     },
     {
       "ticker": "DB1.DE",
@@ -90,12 +104,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 15.87,
-      "current_price": 12.63,
+      "current_price": 12.78,
       "highest_price": 17.74,
       "take_profit_stop": 17.46,
       "atr": 2.23,
-      "rsi": 44.0,
-      "pnl_pct": -20.42,
+      "rsi": 44.7,
+      "pnl_pct": -19.47,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -105,12 +119,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 74.65,
+      "current_price": 74.67,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
       "rsi": 36.7,
-      "pnl_pct": -23.9,
+      "pnl_pct": -23.88,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
