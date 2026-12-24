@@ -1,5 +1,5 @@
 {
-  "last_updated": "24.12.2026 19:30 Uhr",
+  "last_updated": "24.12.2026 20:36 Uhr",
   "market_safe": true,
   "scanned_count": 24,
   "notified_today": [
@@ -14,17 +14,17 @@
   "recommendations": [
     {
       "ticker": "MA",
-      "price": 637.99,
+      "price": 640.18,
       "score": 82,
       "setup_type": "🚀 Trend-Kauf",
       "is_dip": false,
-      "profit_target": 714.55,
+      "profit_target": 717.0,
       "atr": 11.34,
-      "rsi": 64.5,
-      "mom_3m": 20.6,
+      "rsi": 65.2,
+      "mom_3m": 20.9,
       "name": "Mastercard Incorporated",
       "isin": "MA",
-      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (64.5). Starkes 3M-Momentum (+20.6%)."
+      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (65.2). Starkes 3M-Momentum (+20.9%)."
     },
     {
       "ticker": "MUV2.DE",
@@ -90,12 +90,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 15.87,
-      "current_price": 12.82,
+      "current_price": 12.83,
       "highest_price": 17.74,
       "take_profit_stop": 17.46,
       "atr": 2.23,
       "rsi": 44.9,
-      "pnl_pct": -19.22,
+      "pnl_pct": -19.16,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -105,12 +105,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 74.82,
+      "current_price": 74.95,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 37.1,
-      "pnl_pct": -23.72,
+      "rsi": 37.3,
+      "pnl_pct": -23.59,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
