@@ -1,6 +1,6 @@
 {
-  "last_updated": "24.12.2026 14:49 Uhr",
-  "market_safe": false,
+  "last_updated": "24.12.2026 15:40 Uhr",
+  "market_safe": true,
   "scanned_count": 24,
   "notified_today": [
     "2026-12-24_DIP_NOW"
@@ -11,7 +11,78 @@
     "max_volatility_pct": 4.2,
     "learning_note": "Sammle Daten (1/3 abgeschlossene Trades für erste Optimierung)."
   },
-  "recommendations": [],
+  "recommendations": [
+    {
+      "ticker": "MUV2.DE",
+      "price": 595.8,
+      "score": 82,
+      "setup_type": "🚀 Trend-Kauf",
+      "is_dip": false,
+      "profit_target": 667.3,
+      "atr": 9.37,
+      "rsi": 63.0,
+      "mom_3m": 16.7,
+      "name": "MUENCHENER RUECKVERS.-GES. AG N",
+      "isin": "MUV2.DE",
+      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (63.0). Starkes 3M-Momentum (+16.7%)."
+    },
+    {
+      "ticker": "AIR.DE",
+      "price": 210.4,
+      "score": 79,
+      "setup_type": "🚀 Trend-Kauf",
+      "is_dip": false,
+      "profit_target": 235.65,
+      "atr": 5.02,
+      "rsi": 63.2,
+      "mom_3m": 9.3,
+      "name": "Airbus SE                     A",
+      "isin": "AIR.DE",
+      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (63.2). Starkes 3M-Momentum (+9.3%)."
+    },
+    {
+      "ticker": "V",
+      "price": 415.18,
+      "score": 79,
+      "setup_type": "🚀 Trend-Kauf",
+      "is_dip": false,
+      "profit_target": 465.0,
+      "atr": 7.02,
+      "rsi": 65.2,
+      "mom_3m": 21.3,
+      "name": "Visa Inc.",
+      "isin": "V",
+      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (65.2). Starkes 3M-Momentum (+21.3%)."
+    },
+    {
+      "ticker": "DB1.DE",
+      "price": 324.7,
+      "score": 78,
+      "setup_type": "🚀 Trend-Kauf",
+      "is_dip": false,
+      "profit_target": 363.66,
+      "atr": 6.27,
+      "rsi": 58.9,
+      "mom_3m": 14.0,
+      "name": "DEUTSCHE BOERSE AG            N",
+      "isin": "DB1.DE",
+      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (58.9). Starkes 3M-Momentum (+14.0%)."
+    },
+    {
+      "ticker": "MA",
+      "price": 634.01,
+      "score": 78,
+      "setup_type": "🚀 Trend-Kauf",
+      "is_dip": false,
+      "profit_target": 710.09,
+      "atr": 10.94,
+      "rsi": 62.9,
+      "mom_3m": 19.8,
+      "name": "Mastercard Incorporated",
+      "isin": "MA",
+      "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (62.9). Starkes 3M-Momentum (+19.8%)."
+    }
+  ],
   "portfolio": [
     {
       "ticker": "C7A0.F",
@@ -33,12 +104,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 15.87,
-      "current_price": 11.82,
+      "current_price": 11.98,
       "highest_price": 17.74,
       "take_profit_stop": 17.46,
       "atr": 2.23,
-      "rsi": 40.2,
-      "pnl_pct": -25.52,
+      "rsi": 41.0,
+      "pnl_pct": -24.51,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -48,12 +119,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 72.96,
+      "current_price": 74.38,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
-      "rsi": 32.1,
-      "pnl_pct": -25.62,
+      "rsi": 36.0,
+      "pnl_pct": -24.17,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
