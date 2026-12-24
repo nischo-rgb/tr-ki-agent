@@ -1,5 +1,5 @@
 {
-  "last_updated": "24.12.2026 20:36 Uhr",
+  "last_updated": "24.12.2026 21:28 Uhr",
   "market_safe": true,
   "scanned_count": 24,
   "notified_today": [
@@ -14,11 +14,11 @@
   "recommendations": [
     {
       "ticker": "MA",
-      "price": 640.18,
+      "price": 640.11,
       "score": 82,
       "setup_type": "🚀 Trend-Kauf",
       "is_dip": false,
-      "profit_target": 717.0,
+      "profit_target": 716.92,
       "atr": 11.34,
       "rsi": 65.2,
       "mom_3m": 20.9,
