@@ -1,9 +1,9 @@
 {
-  "last_updated": "24.12.2026 23:02 Uhr",
+  "last_updated": "25.12.2026 09:44 Uhr",
   "market_safe": true,
   "scanned_count": 24,
   "notified_today": [
-    "2026-12-24_DIP_NOW"
+    "2026-12-25_DIP_NOW"
   ],
   "agent_config": {
     "min_score": 78,
@@ -14,12 +14,12 @@
   "recommendations": [
     {
       "ticker": "MA",
-      "price": 640.38,
+      "price": 639.7,
       "score": 82,
       "setup_type": "🚀 Trend-Kauf",
       "is_dip": false,
-      "profit_target": 717.23,
-      "atr": 11.35,
+      "profit_target": 716.46,
+      "atr": 11.33,
       "rsi": 65.2,
       "mom_3m": 20.9,
       "name": "Mastercard Incorporated",
@@ -90,12 +90,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 15.87,
-      "current_price": 12.84,
+      "current_price": 12.82,
       "highest_price": 17.74,
       "take_profit_stop": 17.46,
       "atr": 2.23,
       "rsi": 44.9,
-      "pnl_pct": -19.09,
+      "pnl_pct": -19.22,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -105,12 +105,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 74.98,
+      "current_price": 74.9,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
       "rsi": 37.3,
-      "pnl_pct": -23.56,
+      "pnl_pct": -23.64,
       "dip_alert": true,
       "sell_alert": false,
       "bought_at": "Bestand"
