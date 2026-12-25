@@ -1,5 +1,5 @@
 {
-  "last_updated": "25.12.2026 16:33 Uhr",
+  "last_updated": "25.12.2026 17:33 Uhr",
   "market_safe": true,
   "scanned_count": 24,
   "notified_today": [
@@ -22,7 +22,7 @@
       "atr": 11.33,
       "rsi": 65.2,
       "mom_3m": 20.9,
-      "name": "Mastercard Incorporated",
+      "name": "MA",
       "isin": "MA",
       "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (65.2). Starkes 3M-Momentum (+20.9%)."
     },
@@ -36,7 +36,7 @@
       "atr": 9.37,
       "rsi": 63.0,
       "mom_3m": 16.7,
-      "name": "MUENCHENER RUECKVERS.-GES. AG N",
+      "name": "MUV2.DE",
       "isin": "MUV2.DE",
       "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (63.0). Starkes 3M-Momentum (+16.7%)."
     },
@@ -50,7 +50,7 @@
       "atr": 5.02,
       "rsi": 63.2,
       "mom_3m": 9.3,
-      "name": "Airbus SE                     A",
+      "name": "AIR.DE",
       "isin": "AIR.DE",
       "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (63.2). Starkes 3M-Momentum (+9.3%)."
     },
@@ -64,7 +64,7 @@
       "atr": 6.27,
       "rsi": 58.9,
       "mom_3m": 14.0,
-      "name": "DEUTSCHE BOERSE AG            N",
+      "name": "DB1.DE",
       "isin": "DB1.DE",
       "reason": "Starker Aufwärtstrend über SMA50 & SMA200 bei gesundem RSI (58.9). Starkes 3M-Momentum (+14.0%)."
     }
