@@ -1,10 +1,8 @@
 {
-  "last_updated": "31.12.2026 22:43 Uhr",
+  "last_updated": "01.01.2027 17:19 Uhr",
   "market_safe": false,
   "scanned_count": 24,
-  "notified_today": [
-    "2026-12-31_DIP_NOW"
-  ],
+  "notified_today": [],
   "agent_config": {
     "min_score": 78,
     "atr_stop_multiplier": 2.0,
@@ -18,12 +16,12 @@
       "name": "Contemporary Amperex TechnologR",
       "isin": "C7A0.F",
       "entry_price": 44.14,
-      "current_price": 35.56,
+      "current_price": 37.21,
       "highest_price": 44.14,
       "take_profit_stop": 48.55,
       "atr": 1.7,
-      "rsi": 42.0,
-      "pnl_pct": -19.44,
+      "rsi": 49.7,
+      "pnl_pct": -15.7,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -33,12 +31,12 @@
       "name": "IREN",
       "isin": "IREN",
       "entry_price": 15.87,
-      "current_price": 11.98,
+      "current_price": 11.97,
       "highest_price": 17.74,
       "take_profit_stop": 17.46,
       "atr": 2.23,
       "rsi": 41.0,
-      "pnl_pct": -24.51,
+      "pnl_pct": -24.57,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
@@ -48,12 +46,12 @@
       "name": "NOW",
       "isin": "NOW",
       "entry_price": 98.09,
-      "current_price": 77.42,
+      "current_price": 77.36,
       "highest_price": 98.09,
       "take_profit_stop": 107.9,
       "atr": 4.92,
       "rsi": 41.5,
-      "pnl_pct": -21.07,
+      "pnl_pct": -21.13,
       "dip_alert": false,
       "sell_alert": false,
       "bought_at": "Bestand"
